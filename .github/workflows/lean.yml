@@ -1,0 +1,66 @@
+name: Lean build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build and audit
+    # Pushes to main and manual runs use the self-hosted Mac mini once the repository variable
+    # USE_SELF_HOSTED is set to 'true' (after a runner is registered for this repository); it keeps
+    # .lake between runs. Otherwise, and for pull requests, a GitHub-hosted runner is used, with
+    # the compiled files kept in the Actions cache.
+    runs-on: ${{ (github.event_name != 'pull_request' && vars.USE_SELF_HOSTED == 'true') && fromJSON('["self-hosted","macOS","ARM64","diamond-mac-mini"]') || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          clean: ${{ runner.environment == 'github-hosted' }}
+
+      - name: Restore compiled Lean files
+        id: lean-cache
+        if: ${{ runner.environment == 'github-hosted' }}
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+            lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-
+
+      - name: Set up Lean and download the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+
+      - name: Build the whole project
+        id: build
+        run: lake build
+
+      # Completed modules stay useful after a later module fails or the job times out; Lake checks
+      # every restored trace before reusing an artifact.
+      - name: Save compiled Lean files
+        if: ${{ always() && runner.environment == 'github-hosted' && steps.lean-cache.outputs.cache-hit != 'true' && (steps.build.outcome == 'success' || steps.build.outcome == 'failure' || steps.build.outcome == 'cancelled') }}
+        uses: actions/cache/save@v5
+        with:
+          path: .lake
+          key: ${{ steps.lean-cache.outputs.cache-primary-key }}
+
+      - name: Audit the axioms of every declaration
+        run: lake env lean verification/AxiomAudit.lean

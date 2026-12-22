@@ -1,0 +1,2083 @@
+\documentclass[12pt]{amsart}
+\usepackage{amsthm,amssymb,mathtools,etoolbox}
+\usepackage[top=2.3cm,bottom=2.3cm,left=2cm,right=2cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue]{hyperref}
+\allowdisplaybreaks
+\raggedbottom
+\let\mathscr\mathcal
+\setcounter{tocdepth}{1}
+\newenvironment{conditions}{\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}\begin{enumerate}}{\end{enumerate}}
+\newenvironment{assertions}{\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}\begin{enumerate}}{\end{enumerate}}
+\newcommand{\Sm}[1]{\mathscr S_{#1}}
+\newcommand{\Volt}{\Vol_t}
+\newcommand{\evt}{\mathrm{ev}_t}
+\newcommand{\Ld}{\mathbb L}
+\newcommand{\Torus}{{\mathbb G_m}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kang}{\ggk^{\bm 1}\Var_{\C}}
+\newcommand{\Kangtwo}{\ggk^{\bm 2}\Var_{\C}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\theoremstyle{plain}
+ \newtheorem{thm}{Theorem}[section]
+ \newtheorem{cor}[thm]{Corollary}
+ \newtheorem{lem}[thm]{Lemma}
+ \newtheorem{fact}[thm]{Fact}
+ \newtheorem{prop}[thm]{Proposition}
+ \newtheorem{cla}[thm]{Claim}
+ \newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+ \newtheorem{defn}[thm]{Definition}
+ \newtheorem{test}[thm]{Test}
+ \newtheorem{hyp}[thm]{Hypothesis}
+ \newtheorem{crit}[thm]{Criterion}
+ \newtheorem{axio}[thm]{Axiom}
+\theoremstyle{remark}
+ \newtheorem{rem}[thm]{Remark}
+ \newtheorem{ques}[thm]{Question}
+ \newtheorem{quess}[thm]{Questions}
+ \newtheorem{ter}[thm]{Terminology}
+ \newtheorem{nota}[thm]{Notation}
+ \newtheorem{conv}[thm]{Convention}
+ \newtheorem{exam}[thm]{Example}
+
+ \numberwithin{equation}{section}
+ \renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+\newtheorem*{incla}{Claim}
+\newtheorem*{sta}{\textbf{\textup{Claim}} $(\star)$}
+
+\theoremstyle{plain}
+\newtheorem*{theo}{Main Theorem}
+
+\DeclareMathOperator{\VF}{VF}
+\DeclareMathOperator{\ACVF}{ACVF}
+\DeclareMathOperator{\RV}{RV}
+\DeclareMathOperator{\DC}{DC}
+\DeclareMathOperator{\MM}{\mdl M}
+\DeclareMathOperator{\LL}{\mathcal{L}}
+\DeclareMathOperator{\OO}{\mdl O}
+\DeclareMathOperator{\II}{\mathcal{I}}
+\DeclareMathOperator{\CC}{\mathcal{C}}
+\DeclareMathOperator{\UU}{\mathfrak{U}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\otp}{otp}
+ \DeclareMathOperator{\ann}{Ann}
+ \DeclareMathOperator{\ran}{ran}
+ \DeclareMathOperator{\dom}{dom}
+ \DeclareMathOperator{\cod}{cod}
+ \DeclareMathOperator{\id}{id}
+ \DeclareMathOperator{\ad}{AD}
+ \DeclareMathOperator{\ed}{ED}
+ \DeclareMathOperator{\cd}{CD}
+ \DeclareMathOperator{\Th}{Th}
+ \DeclareMathOperator{\tp}{tp}
+ \DeclareMathOperator{\Hom}{Hom}
+ \DeclareMathOperator{\im}{im}
+ \DeclareMathOperator{\lh}{lh}
+ \DeclareMathOperator{\lcm}{lcm}
+ \DeclareMathOperator{\spec}{Spec}
+ \DeclareMathOperator{\ck}{coker}
+ \DeclareMathOperator{\aut}{Aut}
+ \DeclareMathOperator{\ext}{Ext}
+ \DeclareMathOperator{\maxlim}{max\,lim}
+ \DeclareMathOperator{\td}{tr\,deg}
+ \DeclareMathOperator{\tc}{tr\,cl}
+ \DeclareMathOperator{\ord}{Ord}
+ \DeclareMathOperator{\cha}{char}
+ \DeclareMathOperator{\ac}{\overline{ac}}
+ \DeclareMathOperator{\supp}{supp}
+ \DeclareMathOperator{\Graph}{Graph}
+ \DeclareMathOperator{\quot}{Quot}
+ \DeclareMathOperator{\acl}{acl}
+ \DeclareMathOperator{\dcl}{dcl}
+ \DeclareMathOperator{\pr}{pr}
+ \DeclareMathOperator{\alg}{ac}
+ \DeclareMathOperator{\avg}{avg}
+ \DeclareMathOperator{\tr}{tr}
+ \DeclareMathOperator{\mgl}{GL}
+\DeclareMathOperator{\msl}{SL}
+\DeclareMathOperator{\jcb}{Jcb}
+\DeclareMathOperator{\K}{\mathbb{k}}
+\DeclareMathOperator{\dvn}{div}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\res}{res}  % map into the residue field
+
+\def\Xint#1{\mathchoice
+{\XXint\displaystyle\textstyle{#1}}%
+{\XXint\textstyle\scriptstyle{#1}}%
+{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\ddashint{\Xint=}
+\def\dashint{\Xint-}
+
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dS}{\mathbb{S}}
+\newcommand{\dO}{\mathbb{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\p}{$p$\nobreakdash}
+\newcommand{\omin}{$o$\nobreakdash}
+\newcommand{\bmin}{$b$\nobreakdash}
+\newcommand{\cmin}{$C$\nobreakdash}
+\newcommand{\vmin}{$V$\nobreakdash}
+\newcommand{\T}{$T$\nobreakdash}
+\newcommand{\NN}{$N$\nobreakdash}
+\newcommand{\aldash}{$\alpha$\nobreakdash}
+\newcommand{\bedash}{$\beta$\nobreakdash}
+\newcommand{\omdash}{$\omega$\nobreakdash}
+\newcommand{\gadash}{$\gamma$\nobreakdash}
+\newcommand{\lexp}[2]{{\vphantom{#2}}^{#1}{#2}}
+\newcommand{\dand}{\quad \text{and} \quad}
+\newcommand{\tand}{~\text{and}~}
+
+
+\newcommand{\gP}{\mathfrak{P}}
+\newcommand{\gR}{\mathfrak{R}}
+\newcommand{\gA}{\mathfrak{A}}
+\newcommand{\gB}{\mathfrak{B}}
+\newcommand{\gC}{\mathfrak{C}}
+\newcommand{\gD}{\mathfrak{D}}
+\newcommand{\gE}{\mathfrak{E}}
+\newcommand{\gF}{\mathfrak{F}}
+\newcommand{\gG}{\mathfrak{G}}
+\newcommand{\gH}{\mathfrak{H}}
+\newcommand{\gI}{\mathfrak{I}}
+\newcommand{\gJ}{\mathfrak{J}}
+\newcommand{\gM}{\mathfrak{M}}
+\newcommand{\gN}{\mathfrak{N}}
+\newcommand{\gO}{\mathfrak{O}}
+\newcommand{\gZ}{\mathfrak{Z}}
+\newcommand{\ga}{\mathfrak{a}}
+\newcommand{\gb}{\mathfrak{b}}
+\newcommand{\gc}{\mathfrak{c}}
+\newcommand{\gd}{\mathfrak{d}}
+\newcommand{\gee}{\mathfrak{e}}
+\newcommand{\gf}{\mathfrak{f}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\gh}{\mathfrak{h}}
+\newcommand{\gi}{\mathfrak{i}}
+\newcommand{\gj}{\mathfrak{j}}
+\newcommand{\gk}{\mathfrak{k}}
+\newcommand{\gl}{\mathfrak{l}}
+\newcommand{\gm}{\mathfrak{m}}
+\newcommand{\gn}{\mathfrak{n}}
+\newcommand{\go}{\mathfrak{o}}
+\newcommand{\gp}{\mathfrak{p}}
+\newcommand{\gq}{\mathfrak{q}}
+\newcommand{\gr}{\mathfrak{r}}
+\newcommand{\gs}{\mathfrak{s}}
+\newcommand{\gt}{\mathfrak{t}}
+\newcommand{\gu}{\mathfrak{u}}
+\newcommand{\gv}{\mathfrak{v}}
+\newcommand{\gw}{\mathfrak{w}}
+\newcommand{\gx}{\mathfrak{x}}
+\newcommand{\gy}{\mathfrak{y}}
+\newcommand{\gz}{\mathfrak{z}}
+
+\newcommand{\0}{\emptyset}
+
+
+\let\mathpzc\mathcal
+
+\newcommand{\disa}{\mathpzc a}
+\newcommand{\disb}{\mathpzc b}
+\newcommand{\disc}{\mathpzc c}
+\newcommand{\disd}{\mathpzc d}
+\newcommand{\dise}{\mathpzc e}
+\newcommand{\dish}{\mathpzc h}
+\newcommand{\diso}{\mathpzc o}
+\newcommand{\disr}{\mathpzc r}
+\newcommand{\diss}{\mathpzc s}
+\newcommand{\pM}{\mathpzc M}
+\newcommand{\pF}{\mathpzc F}
+\newcommand{\pL}{\mathpzc L}
+
+\newcommand{\dbra}[1]{% \llrrbracket{..}
+  \,[\mkern-6.8mu[\, #1 \,]\mkern-6.8mu]}
+\newcommand{\dpar}[1]{% \llrrparen{..}
+   (\mkern-4mu (#1 )\mkern-4mu )}
+
+\providecommand\given{}
+\newcommand\SetSymbol[1][]{%
+\nonscript \: #1 \vert
+\allowbreak
+\nonscript\:
+\mathopen{}}
+\DeclarePairedDelimiterX\set[1]\{\}{%
+\renewcommand\given{\SetSymbol[\delimsize]}
+#1
+}
+
+ \DeclarePairedDelimiter\abs{\lvert}{\rvert}
+ \newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\seq}[1]{\left<#1\right>}
+ \DeclarePairedDelimiterX\norm[1]\lVert\rVert{\ifblank{#1}{\:\cdot\:}{#1}}
+ \newcommand{\wt}[1]{\widetilde{#1}}
+ \newcommand{\wh}[1]{\widehat{#1}}
+ \newcommand{\usub}[2]{#1_{\textup{#2}}}
+ \newcommand{\dhat}[1]{\Hat{\Hat{#1}}}
+ \newcommand{\btd}{\bigtriangledown}
+ \newcommand{\btu}{\bigtriangleup}
+ \newcommand{\lan}[3]{\mathcal{L}_{#1 \textup{#2} #3}}
+ \newcommand{\psp}[3]{\prescript{#1}{#2}{#3}}
+
+\newcommand{\mdl}[1]{\mathcal{#1}}  % model; e.g. M
+\newcommand{\bo}[1]{\mathbf{#1}}    % boldface;
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\comp}{\thicksim}
+
+
+
+\newcommand{\limplies}{\rightarrow}
+\newcommand{\lfollows}{\rightarrow}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\ex}[1]{\exists #1 \;} % exists x ...
+\newcommand{\fa}[1]{\forall #1 \;} % forall x ...
+\newcommand{\lImplies}{\Rightarrow}
+\newcommand{\lFollows}{\Leftarrow}
+\newcommand{\lIff}{\Longleftrightarrow}
+
+\newcommand{\inot}{\mathord{\sim}}
+\newcommand{\lam}[1]{\lambda #1 \;} % lambda x ...
+
+\newcommand{\proves}{\vdash}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}
+
+\newcommand{\wtbo}[1]{\widetilde{\mathbf{#1}}}
+\newcommand{\rest}{\upharpoonright}
+\newcommand{\lbar}{\vec}
+\newcommand{\ulin}{\underline}
+\newcommand{\fun}{\longrightarrow}
+\newcommand{\efun}{\longmapsto}
+\newcommand{\sub}{\subseteq}
+\newcommand{\esub}{\preceq}
+\newcommand{\mi}{\smallsetminus}
+\newcommand{\xfun}{\xrightarrow}
+\newcommand{\dbar}[1]{\bar{\bar{#1}}}
+\newcommand{\dia}{\diamond}
+\newcommand{\colim}[1]{\underset{#1}{\text{colim}}\,}  %direct limit or colimit
+
+\newcommand{\dash}{\mathalpha{\mbox{-}}} % e.g. for Sigma^1_1-AC
+\newcommand{\goedel}[1]{\ulcorner #1 \urcorner}
+
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\concat}{\mathord{\hat{\;}}}
+
+\newbox\gnBoxA
+\newdimen\gnCornerHgt
+\setbox\gnBoxA=\hbox{$\ulcorner$}
+\global\gnCornerHgt=\ht\gnBoxA
+\newdimen\gnArgHgt
+
+\def\code #1{%
+        \setbox\gnBoxA=\hbox{$#1$}%
+        \gnArgHgt=\ht\gnBoxA%
+        \ifnum \gnArgHgt<\gnCornerHgt
+                \gnArgHgt=0pt%
+        \else
+                \advance \gnArgHgt by -\gnCornerHgt%
+        \fi
+        \raise\gnArgHgt\hbox{$\ulcorner$} \box\gnBoxA %
+                \raise\gnArgHgt\hbox{$\urcorner$}}
+
+\DeclareMathOperator{\mVF}{{\mu}{\VF}}
+\DeclareMathOperator{\mgVF}{{\mu} {\VF}}
+\DeclareMathOperator{\mRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mgRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mG}{{\mu}{\Gamma}}
+\DeclareMathOperator{\RES}{RES}
+\DeclareMathOperator{\mgRES}{{\mu}{\RES}}
+\DeclareMathOperator{\mRES}{{\mu}{\RES}}
+\DeclareMathOperator{\isp}{I_{sp}}
+\DeclareMathOperator{\misp}{\mu I_{sp}}
+\DeclareMathOperator{\mgisp}{{\mu}{I_{sp}}}
+\DeclareMathOperator{\mispdb}{\mu D_{sp}}
+\DeclareMathOperator{\mgispdb}{{\mu_{\Gamma}}{D_{sp}}}
+\DeclareMathOperator{\mgD}{{\mu}{\bb D}}
+\DeclareMathOperator{\mgE}{{\mu}{\bb E}}
+\DeclareMathOperator{\mgL}{{\mu}{\bb L}}
+\DeclareMathOperator{\mL}{{\mu}{\bb L}}
+\DeclareMathOperator{\vgRES}{{\vol_{\Gamma}}{\RES}}
+\newcommand{\maRV}[1]{{\mu_{#1}}{\RV}}
+\newcommand{\maG}[1]{{\mu_{#1}}{\Gamma}}
+\newcommand{\maRES}[1]{{\vol_{#1}}{\RES}}
+
+
+\DeclareMathOperator{\rv}{rv}
+\DeclareMathOperator{\sn}{sn}
+\DeclareMathOperator{\stan}{st}
+\DeclareMathOperator{\csn}{csn}
+\DeclareMathOperator{\rcsn}{\overline {csn}}
+\DeclareMathOperator{\vv}{val}
+\DeclareMathOperator{\orb}{orb}
+\DeclareMathOperator{\vs}{vs}
+\DeclareMathOperator{\mor}{Mor}
+\DeclareMathOperator{\gsk}{\mathbf{K}_+}
+\DeclareMathOperator{\ggk}{\mathbf{K}}
+\DeclareMathOperator{\sgsk}{!\mathbf{K}_+}
+\DeclareMathOperator{\sggk}{!\mathbf{K}}
+\DeclareMathOperator{\ob}{Ob}
+\DeclareMathOperator{\fn}{FN}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\fin}{fin}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\ispt}{I_{sp}^{\times}}
+\DeclareMathOperator{\mR}{\mathrm{R}}
+\DeclareMathOperator{\mC}{\mathrm{C}}
+\DeclareMathOperator{\hen}{HEN}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\vcr}{vcr}
+\DeclareMathOperator{\vrv}{vrv}
+\DeclareMathOperator{\RVH}{RVH}
+\DeclareMathOperator{\MON}{MON}
+\DeclareMathOperator{\can}{\mathbf{c}}
+\DeclareMathOperator{\wgt}{\mathbf w}
+\DeclareMathOperator{\pvf}{pr_{\VF}}
+\DeclareMathOperator{\prv}{pr_{\RV}}
+\DeclareMathOperator{\der}{d}
+\DeclareMathOperator{\mds}{mod}
+\DeclareMathOperator{\gal}{Gal}
+\DeclareMathOperator{\ito}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\RCVF}{RCVF}
+\DeclareMathOperator{\RCF}{RCF}
+\DeclareMathOperator{\db}{d \! b}
+\DeclareMathOperator{\bdd}{b \! d}
+\DeclareMathOperator{\var}{Var}
+\DeclareMathOperator{\TVF}{TVF}
+\DeclareMathOperator{\TRV}{TRV}
+\DeclareMathOperator{\TRES}{TRES}
+\DeclareMathOperator{\TCVF}{TCVF}
+\DeclareMathOperator{\RVV}{RV_\infty}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\lant}{\lan{T}{}{}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\LT}{$\lan{T}{}{}$\nobreakdash}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\gra}{Gr}
+\newcommand{\pard}[1]{\tfrac{\partial}{\partial x_{#1}}}
+\newcommand{\pardy}[1]{\tfrac{\partial}{\partial y_{#1}}}
+\newcommand{\ddx}{\tfrac{d}{d x}}
+\DeclareMathOperator{\bfk}{\bf k}
+\DeclareMathOperator{\BSA}{BSA_{\R}}
+\DeclareMathOperator{\puR}{\tilde \R}
+\DeclareMathOperator{\puC}{\tilde \C}
+\DeclareMathOperator{\abv}{\abs{\vv}}
+\newcommand{\ticvf}[1]{\text{T}_{#1}\text{CVF}}
+\DeclareMathOperator{\mzG}{{\mu_0}{\Gamma}}
+\DeclareMathOperator{\mzRES}{{\mu_0}{\RES}}
+\DeclareMathOperator{\mzRV}{{\mu_0}{\RV}}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\mmdl}{\mdl R_{\rv}}
+\DeclareMathOperator{\TG}{T\Gamma}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\RVar}{\R \kern -3.3 pt \Var}
+\DeclareMathOperator{\tRVar}{\tilde{\R} \kern -3.3 pt \Var}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tbk}{tbk}
+\DeclareMathOperator{\gdv}{{\ggk}^{\hat \delta}\var_{\R}}
+\DeclareMathOperator{\gmv}{{\ggk}^{\hat \mu}\var_{\C}}
+\DeclareMathOperator{\gsv}{{\ggk}^{\mu_2}\RVar}
+\DeclareMathOperator{\kuq}{{\K^{\times}} \cup \Q}
+\newcommand{\vta}{\vartheta}
+\newcommand{\vare}{\varepsilon}
+
+
+
+\begin{document}
+
+\title[A Newton tree formula for the motivic Milnor fiber]{A Newton tree formula for the motivic Milnor fiber\\ of a polynomial in two functions}
+
+\date{Draft of 22 December 2026.}
+
+\begin{abstract}
+For two regular functions $g$, $f$ vanishing at a point $o$ of a smooth complex variety and a polynomial $P$ in two variables without constant term, we compute the motivic Milnor fiber of $P(g, f)$ at $o$ in the Grothendieck ring of varieties with good $\hat \mu$-actions, without inverting the class of the affine line. The functions $g$ and $f$ may have common variables, and $P$ is arbitrary: its Newton polygon may have several edges and vertices off the axes, its edge polynomials may have multiple roots, and $P$ may have multiple factors. The computation is a recursion along the Newton tree of $P$. At each node a new pair of functions is defined on a definable set in the valued field, and the Milnor fiber is cut along the Newton polygon of the polynomial of the node into vertex terms, edge terms and contact terms. The vertex terms are given by slice functions of the pair, which are step functions with finitely many walls. The contact term at a simple root cancels against an edge term outside a finite set of exceptional pairs, and a multiple root creates a child of the node. The tree of the reduced polynomial is finite, and repeated factors are treated by a contact formula at a factor of given multiplicity. The proofs use neither resolution of singularities nor cross-sections of the valuation: every term is a motivic volume in the sense of Forey and Yin over the field of complex Laurent series. For $g^N + f^M$ the formula is the local Thom-Sebastiani formula for all exponents of \cite{TS}, on which it is built.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $X$ be a smooth connected complex variety, $o \in X(\C)$ a point, and $g$, $f$ regular functions on $X$ that vanish at $o$. In \cite{TS} the motivic Milnor fiber of $g^N + f^M$ at $o$ is computed for all positive integers $N$, $M$. The formula consists of the terms of the local Thom-Sebastiani formula of Fichou and Yin \cite[\S~5]{FY} and three corrections:
+\begin{itemize}
+  \item two sums of jumps of the slice functions of the pair $(g, f)$ at finitely many walls;
+  \item a contact term on the ray of slope $N/M$, which vanishes outside a finite set of slopes.
+\end{itemize}
+Every term is a motivic volume, in the sense of Forey and Yin \cite{FoY}, of a definable set over the field $\C \dpar t$ of complex Laurent series, and the proofs use neither resolution of singularities nor cross-sections of the valuation.
+
+In this paper we compute the motivic Milnor fiber of $P(g, f)$ for an arbitrary nonzero polynomial $P \in \C[G, F]$ with $P(0, 0) = 0$. The case $P = G^N + P_1(F)$, with $P_1$ as in \cite[Proposition~9.1]{TS}, is that proposition; as a polynomial in $(G, F)$ it has a single compact Newton edge, from an exponent of $G$ to an exponent of $F$. In general three new features appear:
+\begin{itemize}
+  \item vertices $(i, j)$ of the Newton polygon with $i, j > 0$, where on an interval of slopes the Milnor fibers of $P(g, f)$ and of the monomial $g^i f^j$ have the same motivic volume;
+  \item several compact edges, each with its own ray of equal order;
+  \item edge polynomials with arbitrary roots, possibly multiple, and polynomials $P$ with multiple factors.
+\end{itemize}
+
+\subsection*{The decomposition along the Newton polygon}
+We use the notation of \cite{TS}: for a definable set $D$ in the tube $\mdl X$ of $o$ and a function $h$,
+\[
+\Sm{h}([D]) = \Vol(\set{x \in D \given \rv(h(x)) = \rv(t)}) \in \gmv
+\]
+is the motivic volume of the part of the nonarchimedean Milnor fiber of $h$ that lies in $D$. Here $\gmv$ is the Grothendieck ring of complex varieties with good $\hat \mu$-actions, modulo the relations identifying linear actions on affine spaces with the trivial ones. If $h$ is regular, vanishes at $o$ and is not identically zero near $o$, the image of $\Sm{h} = \Sm{h}([\mdl X])$ in $\gmv[\Ld^{-1}]$ is the motivic Milnor fiber of $h$ at $o$ \cite[Theorem~8.11 and Remark~8.14]{FoY}.
+
+Let the Newton polygon of $P$ have the vertices $V_\kappa = (i_\kappa, j_\kappa)$, $0 \leq \kappa \leq h_P$, with $i_0 > \cdots > i_{h_P}$, and the compact edges $e_\kappa = [V_{\kappa - 1}, V_\kappa]$ of slopes $q_\kappa = p_\kappa / r_\kappa$ in lowest terms. On $e_\kappa$ the part of $P$ is
+\[
+G^{i_{\kappa - 1}} F^{j_{\kappa - 1}} \, Q_\kappa(F^{r_\kappa} / G^{p_\kappa}),
+\]
+with an edge polynomial $Q_\kappa \in \C[Y]$ (Section~\ref{sec:newton}). The tube is cut into the regions where the vertex $V_\kappa$ dominates, which are the regions
+\[
+q_{\kappa + 1} \vv(g) < \vv(f) < q_\kappa \vv(g),
+\]
+and the rays $r_\kappa \vv(f) = p_\kappa \vv(g)$ of slope $q_\kappa$. Theorem~\ref{thm:decomp} gives the identity
+\begin{equation}\label{intro:decomp}
+\Sm{P(g, f)} = \sum_{\kappa = 0}^{h_P} T_\kappa + \sum_{\kappa = 1}^{h_P} \big( \dot \Psi_\kappa - \ddot \Psi_\kappa \big) + \sum_{\kappa = 1}^{h_P} K_\kappa
+\end{equation}
+in $\gmv$, with the following terms.
+\begin{itemize}
+  \item The vertex terms $T_\kappa$. For a vertex on an axis, $T_\kappa$ is a tail as in \cite[Proposition~6.2]{TS}: the Milnor fiber of a power of $g$ or $f$ corrected by jumps of a slice function. For a vertex off the axes, $T_\kappa$ is the sum of the values of the slice function of the monomial $g^{i_\kappa} f^{j_\kappa}$ at the walls in $(q_{\kappa + 1}, q_\kappa)$, minus its values on the chambers.
+  \item The edge terms $\dot \Psi_\kappa$ and $\ddot \Psi_\kappa$: the volume of the part of the Milnor fiber of $P(g, f)$ on the slice of slope $q_\kappa$ where the edge part does not vanish in leading terms, and the volume of the locus on that slice where it does.
+  \item The contact terms $K_\kappa = \sum_c K_\kappa(c)$, a sum over the roots $c$ of $Q_\kappa$. If $c$ is a simple root, $K_\kappa(c) = 0$ unless $(q_\kappa, c)$ lies in a finite set $E(g, f)$ that depends only on $(g, f)$.
+\end{itemize}
+For $P = G^N + F^M$, (\ref{intro:decomp}) is \cite[Theorem~8.1]{TS} term by term (Corollary~\ref{cor:TS}).
+
+\subsection*{The Newton tree}
+The cancellation argument for simple roots does not apply to multiple roots of an edge polynomial (Remark~\ref{rem:multipleroot}). We compute the contact class at a multiple root by a Newton substitution in the valued field. If $c$ is a root of $Q_\kappa$, put
+\[
+A_1 = \set{x \in \mdl X \given gf \neq 0,\ \vv(f^{r_\kappa} / g^{p_\kappa} - c) > 0}, \quad G_1 = f^{r_\kappa} / g^{p_\kappa} - c, \quad F_1 = g^{a_0} f^{b_0},
+\]
+with $a_0 r_\kappa + b_0 p_\kappa = 1$. Then $P(g, f)$ is a unit of leading term $1$ times $P_1(G_1, F_1)$ on $A_1$, for a polynomial $P_1$ (Lemma~\ref{lem:subst}). This is the Newton transformation of the Newton algorithm for plane curves, applied to the pair $(g, f)$ in the valued field. To iterate it, we state the decomposition for \emph{pairs} $(A, G, F)$ of definable functions with values in the maximal ideal on a definable set $A$. Then the contact class at $c$ is the Milnor fiber of $P_1(G_1, F_1)$ on $A_1$, to which the decomposition applies again. The nodes of the \emph{Newton tree} of $P$ are the pairs obtained in this way at the multiple roots (Definition~\ref{defn:tree}).
+
+The tree is finite if $P$ has no multiple factor (Proposition~\ref{prop:finite}). A factor of multiplicity $\mu$ has a contact formula of its own (Theorem~\ref{thm:mult}). Let $P_{\mathrm{red}}$ be the reduced polynomial of the factors of $P$ that vanish at the origin, and $\mathcal T_{\mathrm{red}}$ its Newton tree, with the pairs $(A_v, G_v, F_v)$ of its nodes $v$. The main result is Theorem~\ref{thm:every}, which we state here for regular functions.
+
+\begin{theo}
+Suppose that
+\begin{conditions}
+  \item $g$, $f$ are regular functions on $X$ that vanish at $o$,
+  \item $P \in \C[G, F]$ is a nonzero polynomial with $P(0, 0) = 0$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item there is a finite identity in $\gmv$,
+  \begin{equation}\label{intro:tree}
+  \Sm{P(g, f)} = \sum_{v \in \mathcal T_{\mathrm{red}}} \Big( \sum_\kappa T^v_\kappa + \sum_\kappa \dot \Psi^v_\kappa + \sum_\kappa \sum_c \big( - D^{A_v, \mu^v_\kappa(c)}_{q^v_\kappa}(c; P''_{v, \kappa, c}) + K^v_\kappa(c) \big) \Big),
+  \end{equation}
+  where the vertex and edge terms are those of the pair of the node and of the transform $P_v$ of the product of the factors of $P$ that vanish at the origin, the classes $D^{A_v, \mu}_q(c; P'')$ are volumes of explicit definable sets attached to the roots that are simple for the transform of $P_{\mathrm{red}}$ (Definition~\ref{defn:Dmu}), and, for the contact class $C^v_\kappa(c)$ of $P_v$,
+  \[
+  K^v_\kappa(c) = C^v_\kappa(c) + D^{A_v, \mu^v_\kappa(c)}_{q^v_\kappa}(c; P''_{v, \kappa, c});
+  \]
+  \item the corrections $K^v_\kappa(c)$ vanish outside a finite set $E(A_v, G_v, F_v)$ of exceptional pairs of the node;
+  \item if $P(g, f)$ does not vanish identically near $o$, then the image of (\ref{intro:tree}) in $\gmv[\Ld^{-1}]$ is the motivic Milnor fiber of Denef and Loeser of $P(g, f)$ at $o$.
+\end{assertions}
+\end{theo}
+
+\subsection*{A log resolution of $gf$}
+No resolution is used in the proofs. If a log resolution $\pi$ of $gf$ is given, the walls of the slice functions and the slopes of the exceptional pairs of $(g, f)$ lie in the set $S(\pi)$ of the finite positive ratios $N_i / M_i$ of the orders of $f$ and $g$ along the components of the exceptional locus over $o$ (Proposition~\ref{prop:resolution}). In particular the threshold above which the corrections of \cite[Theorem~8.1]{TS} vanish is at most $\max S(\pi)$ (Corollary~\ref{cor:threshold}). If no edge slope of $P$ lies in $S(\pi)$ and the edge polynomials have simple roots, the equivariant Euler characteristic of (\ref{intro:decomp}) is a formula in the Euler characteristics of the strata of $\pi$ (Proposition~\ref{prop:euler}). This gives checks on examples with common variables (Examples~\ref{exam:triple} and \ref{exam:cusps}).
+
+\subsection*{Relation to \cite{TS}}
+The present results extend the shape of the polynomial in \cite{TS}, but they do not replace that paper:
+\begin{itemize}
+  \item they recover \cite[Theorem~8.1]{TS} and \cite[Proposition~9.1]{TS} only when $g(o) = f(o) = 0$ (Corollary~\ref{cor:TS}), while \cite[Theorem~8.1]{TS} needs only $g(o) = 0$ \cite[remark after Theorem~8.1]{TS};
+  \item they are proved given the lemmas of \cite[\S\S~3--7]{TS} (uniform preparation, prepared pieces, slice functions, exceptional pairs and the radial classes), applied to pairs on definable sets;
+  \item they make no comparison with the iterated arrangement of Fichou and Yin for several powers \cite[Theorem~9.4]{TS}: for $g^N + \sum_i f^{m_i}$, Theorem~\ref{thm:decomp} gives \cite[Proposition~9.1]{TS}, not its rewriting in that arrangement, nor the identification \cite[Theorem~10.3]{TS} with the formula of \cite{FY}.
+\end{itemize}
+
+\subsection*{Relation to the literature}
+Motivic Milnor fibers of composed functions $P(g_1, g_2)$ have been computed by Guibert, Loeser and Merle when $g_1$ and $g_2$ have \emph{separate} variables, that is, are functions on the two factors of a product:
+\begin{itemize}
+  \item for $P$ nondegenerate with respect to its Newton polyhedron, in any number of variables \cite{GLM:IMRN};
+  \item for an arbitrary polynomial $P$ in two variables, by a recursion along the tree of the Puiseux expansions of the roots of $P$ \cite{GLM:MRL}.
+\end{itemize}
+These results are in the localized ring, use a log resolution through the motivic zeta functions of Denef and Loeser, and contain Guibert's computation for plane curve germs \cite{guibert:curves}. With common variables, the case $g_1 + g_2^\ell$ for $\ell$ large is \cite{guibert2006}; its resolution-free form, for sums of several powers, is \cite[\S~5]{FY}, and the case of all exponents is \cite{TS}. At the topological level, N\'emethi computed the homotopy type of the Milnor fiber and the monodromy zeta function of $P(h, g)$ for every germ $P$ of two variables when $(h, g)$ defines an isolated complete intersection singularity, possibly with common variables \cite{nemethi:Phg}; N\'emethi and Steenbrink computed the Hodge spectrum of such compositions \cite{nemethi:steenbrink}. For plane curve germs, which is the case $g = x$, $f = y$, the motivic Milnor fiber is computed by the Newton algorithm by Cassou-Nogu\`es and Raibaut \cite{CNR:curves}, also for rational functions in two variables \cite{CNR:rational}, and from a resolution graph by L\^e \cite{le:curves}.
+
+The present formula applies to arbitrary pairs $(g, f)$, with common variables and without the hypothesis of an isolated complete intersection. It holds in $\gmv$, without inverting $\Ld$, and it is free of resolution. Its corrections are located at the walls and the exceptional pairs of the successive nodes, as in \cite{TS}. For $g$ and $f$ with separate variables, the exceptional sets of all the nodes are empty (Remark~\ref{rem:separate}). In that case the formula consists of vertex and edge terms. After inverting $\Ld$, it and the formula of \cite{GLM:MRL}, restricted to the point $o$, compute the same class, the motivic Milnor fiber of $P(g, f)$ at $o$; we do not compare the two expressions term by term. The recursion itself is that of the Newton algorithm, which is classical for plane curves.
+
+\subsection*{What remains open}
+\begin{itemize}
+  \item At the root of the tree, the walls and the exceptional slopes are bounded by a log resolution of $gf$ (Proposition~\ref{prop:resolution}). At a deeper node they are finite (Theorem~\ref{thm:decomp}(e)), but they depend on higher jets of $(g, f)$ along the branches of $P(G, F) = 0$, and we give no bound for them in terms of $(g, f)$.
+  \item At an exceptional pair the contact term is not reduced further, as in \cite{TS}.
+  \item For a binomial edge the difference $\ddot \Psi_\kappa - \dot \Psi_\kappa$ is a convolution of an angular class \cite[\S~7.1]{TS}. For a general edge polynomial, and for the classes $D^{A, \mu}_q(c; P'')$, we give no expression through angular classes and the operators $R_m$.
+\end{itemize}
+
+\subsection*{Conventions}
+We use the notation and the conventions of \cite{TS}, which follows \cite{FoY} and \cite[\S~5]{FY}. Statements of \cite{TS} are cited by their numbers in the release named in the bibliography. Sections~2--10 of \cite{TS} are formalized in Lean, in the repository of that release. We write $\Ld = [\A^1]$ for the class of the affine line with the trivial action, so that $[\G_m] = \Ld - 1$, and $P_m = R_m(1)$ for the class of $\mu_m$ with the action by multiplication \cite[Lemma~2.1]{TS}.
+
+\section{Pairs}\label{sec:pairs}
+
+\subsection{The setting of \cite{TS}}
+As in \cite[\S~2]{TS}, we work in a sufficiently saturated elementary extension $\bb U$ of the field of complex Puiseux series, with the sorts $\VF$ and $\RV$, the value group $\Gamma$ and the residue field $\K$. The ground is $\bb S = \C \dpar t$, and $\bb S_0 = \C \cup \Q$ is the smaller base of \cite{FY}.
+
+The value group $\Gamma$ is a divisible ordered abelian group containing $\Q$, so $s\gamma$ is defined for $s \in \Q$ and $\gamma \in \Gamma$. We never divide two elements of $\Gamma$: a condition on the slope of two values, such as $\vv(F) < s\vv(G)$, is a $\Q$-linear inequality in $\Gamma$. We write $\Gamma_{>0}$ for the set of positive values.
+
+We use:
+\begin{itemize}
+  \item the objects of $\VF_*$ and $\RV[k]$, the lifts $\bb L \bm U$, and the integral $\int$ of Hrushovski and Kazhdan \cite{hrushovski:kazhdan:integration:vf}, as in \cite[\S~2.2]{TS};
+  \item the bounded retraction $\bb E_b$, the bounded Euler characteristic $\chi_b$ with its values \cite[(2.2)]{TS} on rational polyhedra, the Kummer realization $\Theta$ \cite[(2.3)]{TS} and the motivic volume $\Vol = \Theta \circ \bb E_b \circ \int$;
+  \item the classes $\Sm{h}([D])$ of \cite[\S~2.3]{TS} and the operators $R_m$ of \cite[\S~2.4]{TS}.
+\end{itemize}
+Recall that $\bb E_b([(U, p)])$ depends only on the underlying set $U$, not on the designated map $p$ or its degree \cite[(2.1)]{TS}. The lemmas of \cite[\S~4]{TS} are stated for subsets of the tube, but their proofs hold for every set $A \sub \VF^k$ definable over $\bb S_0$ \cite[beginning of \S~4]{TS}. We use them in that generality, with $\Sm{H}([A])$ defined by the same formula.
+
+Throughout, $X$ is a smooth connected complex variety and $o \in X(\C)$. As in \cite[\S~2.1]{TS}, we may assume that $X$ is affine, embedded in an affine space, and that $o$ is the origin. The tube $\mdl X = X(\MM)$ of $o$ is definable over $\C$.
+
+\subsection{Pairs and their slice functions}
+
+\begin{defn}\label{defn:pair}
+A \emph{pair} $(A, G, F)$ consists of
+\begin{conditions}
+  \item a set $A \sub \mdl X$ definable over $\C$,
+  \item two functions $G, F : A \fun \MM$ definable over $\C$.
+\end{conditions}
+The value $0$ is allowed. We write $Z_G$ and $Z_F$ for the zero sets of $G$ and $F$ in $A$.
+\end{defn}
+
+If $g$, $f$ are regular functions on $X$ that vanish at $o$, then $(\mdl X, g, f)$ is a pair. The functions of a pair have positive or infinite values. This is used throughout, and it is the reason why we assume that both functions vanish at $o$, while \cite[Theorem~8.1]{TS} only needs $g(o) = 0$.
+
+\begin{defn}\label{defn:slice}
+Let $(A, G, F)$ be a pair.
+\begin{enumerate}
+  \item For $(i, j) \in \N^2 \mi \{(0, 0)\}$ and $s \in \Q^+$, the \emph{slice function} of the monomial $G^i F^j$ is
+  \[
+  \mdl A^{(i, j)}(s) = \Sm{G^i F^j}([A \cap \set{GF \neq 0,\ \vv(F) = s \vv(G)}]).
+  \]
+  We write $A_G = \mdl A^{(1, 0)}$, $A_F = \mdl A^{(0, 1)}$ and $\tilde A_F(t') = A_F(1/t')$.
+  \item Cells, the values $A(C)$ on cells, and the integrals $\int_I A(s) \, d\chi_b(s)$ over rational polyhedral sets $I \sub \Gamma_{>0}$ are defined as in \cite[\S~5.1]{TS}.
+  \item The \emph{jumps} at $w \in \Q^+$ are
+  \[
+  J_G(w) = A_G(w) - A_G(w^-), \quad J_F(w) = A_F(w) - A_F(w^+),
+  \]
+  where $w^-$ and $w^+$ denote values on the open intervals immediately to the left and to the right of $w$.
+\end{enumerate}
+\end{defn}
+
+On the Milnor fiber of $G$ the value of $G$ is $1$, and on that of $F$ the value of $F$ is $1$, so
+\[
+A_G(s) = \Sm{G}([A \cap \set{\vv(F) = s}]), \quad A_F(s) = \Sm{F}([A \cap \set{\vv(G) = 1/s}]).
+\]
+For the pair $(\mdl X, g, f)$ these are the slice functions $A_g$, $A_f$ of \cite[(5.1)]{TS}, and the jumps are those of \cite[(5.5)]{TS}.
+
+\begin{lem}\label{lem:walls}
+Let $(A, G, F)$ be a pair. There is a finite set $W_{\mathrm{sl}} = W_{\mathrm{sl}}(A, G, F) \sub \Q^+$ with the following properties.
+\begin{assertions}
+  \item For every $(i, j) \in \N^2 \mi \{(0, 0)\}$, the function $\mdl A^{(i, j)}$ is constant on the rational points of each open interval between consecutive points of $\{0\} \cup W_{\mathrm{sl}} \cup \{\infty\}$.
+  \item For every rational polyhedral set $I \sub \Gamma_{>0}$,
+  \[
+  \begin{aligned}
+  \Sm{G}([A \cap \set{F \neq 0,\ \vv(F) \in I}]) &= \int_I A_G(s) \, d\chi_b(s), \\
+  \Sm{F}([A \cap \set{G \neq 0,\ \vv(G) \in I}]) &= \int_I \tilde A_F(t') \, d\chi_b(t').
+  \end{aligned}
+  \]
+\end{assertions}
+\end{lem}
+\begin{proof}
+(a) Apply \cite[Lemma~3.2]{TS} to $A \cap \{GF \neq 0\}$ with the leading-term map $(\rv \circ G, \rv \circ F)$, and then \cite[Lemma~3.3]{TS} to the resulting $\RV$-data. On each piece $Z_\nu \times D_\nu^\sharp$ the two leading terms are $g_\nu(z) u^{a_\nu}$ and $f_\nu(z) u^{b_\nu}$, so $G^i F^j$ has the leading term
+\[
+g_\nu(z)^i f_\nu(z)^j \, u^{i a_\nu + j b_\nu}.
+\]
+Let $(\alpha, \beta) \in \Q_{>0}^2$ with $i\alpha + j\beta = 1$. The part of the piece where $\vv(G) = \alpha$ and $\vv(F) = \beta$ is a prepared piece over the polyhedral set
+\[
+\set{t \in D_\nu \given a_\nu \cdot t = \alpha,\ b_\nu \cdot t = \beta},
+\]
+on which the value of $i a_\nu + j b_\nu$ is $1$. By \cite[Corollary~4.3]{TS},
+\[
+\Sm{G^i F^j}([A \cap \set{\vv(G) = \alpha,\ \vv(F) = \beta}]) = \sum_\nu \chi_b\set{t \in D_\nu \given a_\nu \cdot t = \alpha,\ b_\nu \cdot t = \beta} \, E^{(i, j)}_\nu,
+\]
+with classes $E^{(i, j)}_\nu$ that do not depend on $(\alpha, \beta)$; pieces with $i a_\nu + j b_\nu = 0$ do not meet the Milnor fiber. The coefficients are those of \cite[(5.2)]{TS}.
+
+After the simplicial subdivision in the proof of \cite[Proposition~5.1]{TS}, a coefficient is $0$ or the sign \cite[(5.3)]{TS}. On a cone with a generator $e$ such that $a_\nu \cdot e = b_\nu \cdot e = 0$ it is $0$ for every $(\alpha, \beta)$, as in that proof. On every other cone the coefficient is nonzero exactly in the following cases:
+\begin{itemize}
+  \item the rank is $2$ and $\beta / \alpha$ lies in the open interval between the extreme column slopes of the cone;
+  \item the rank is $1$ and $\beta / \alpha$ is the common column slope.
+\end{itemize} This depends on $s = \beta / \alpha \in \Q^+$ alone, and changes only at the column slopes. So the set $W_{\mathrm{sl}}$ of \cite[(5.4)]{TS}, formed with these pieces, has property (a) for every monomial.
+
+(b) This is the proof of \cite[Proposition~5.1(b)]{TS}, with \cite[Lemma~4.5]{TS} applied on $A \cap \{F \neq 0\}$ with $H = G$ and $\phi = F$, and on $A \cap \{G \neq 0\}$ with $H = F$ and $\phi = G$.
+\end{proof}
+
+\begin{lem}\label{lem:mixed}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair and $i, j \in \Z^+$,
+  \item $q' < q''$ are elements of $\Q_{\geq 0} \cup \{\infty\}$,
+  \item $w_1 < \cdots < w_n$ are the points of $W_{\mathrm{sl}}(A, G, F)$ in $(q', q'')$, and $C_0, \ldots, C_n$ are the open intervals into which they cut $(q', q'')$.
+\end{conditions}
+Then
+\[
+\Sm{G^i F^j}([A \cap \set{GF \neq 0,\ q' \vv(G) < \vv(F) < q'' \vv(G)}]) = \sum_{l = 1}^n \mdl A^{(i, j)}(w_l) - \sum_{l = 0}^n \mdl A^{(i, j)}(C_l),
+\]
+where the upper condition is void if $q'' = \infty$.
+\end{lem}
+\begin{proof}
+\emph{Step 1: the interval of values.} Let $A' = A \cap \{GF \neq 0\}$, on which $G$ has no zeros. On the Milnor fiber of $H = G^i F^j$ we have $i\vv(G) + j\vv(F) = 1$. Substituting $j\vv(F) = 1 - i\vv(G)$, the conditions $q'\vv(G) < \vv(F)$ and $\vv(F) < q''\vv(G)$ become the $\Q$-linear inequalities
+\[
+(i + jq') \vv(G) < 1, \quad (i + jq'') \vv(G) > 1,
+\]
+the second being void for $q'' = \infty$. So the left-hand side is $\Sm{H}([A' \cap \set{\vv(G) \in J}])$ for the bounded open interval
+\[
+J = \Big( \frac{1}{i + jq''},\ \frac{1}{i + jq'} \Big) \sub \Gamma_{>0},
+\]
+with rational endpoints and $1/\infty = 0$.
+
+\emph{Step 2: the integrand.} By \cite[Lemma~4.5(a)]{TS}, applied on $A'$ with $H$ and $\phi = G$, the left-hand side is $\int_{J} \varphi(\alpha) \, d\chi_b(\alpha)$, where
+\[
+\varphi(\alpha) = \sum_\nu \chi_b(D_{\nu, \alpha}) E_\nu.
+\]
+For rational $\alpha \in J$ put $s(\alpha) = (1 - i\alpha)/(j\alpha) \in \Q^+$. Then \cite[Lemma~4.5(a)]{TS} with $I = \{\alpha\}$ gives
+\[
+\begin{aligned}
+\varphi(\alpha) &= \Sm{H}([A' \cap \set{\vv(G) = \alpha}]) \\
+ &= \mdl A^{(i, j)}(s(\alpha)),
+\end{aligned}
+\]
+since on the Milnor fiber of $H$ the conditions $\vv(G) = \alpha$ and $\vv(F) = s(\alpha) \vv(G)$ are equivalent. The map $\alpha \efun s(\alpha)$ is a decreasing bijection from the rational points of $J$ onto those of $(q', q'')$. Let $\alpha_l = 1/(i + jw_l)$ be the point corresponding to $w_l$, and $I_l$ the open interval of $\Gamma$ between the points corresponding to the ends of $C_l$.
+
+\emph{Step 3: integration.} By \cite[Lemma~4.5(b)]{TS}, $\varphi$ is constant on the open intervals between consecutive points of a finite set $W' \sub \Q$. Add the points $\alpha_l$ to $W'$. Each open interval of the refined partition of $J$ lies in some $I_l$, contains rational points, and $\varphi$ is constant on it; by Lemma~\ref{lem:walls}(a) its value is $\mdl A^{(i, j)}(C_l)$. The same holds at the points of $W'$ inside $I_l$, which are rational, while $\varphi(\alpha_l) = \mdl A^{(i, j)}(w_l)$. So $\varphi$ is constant on each cell $I_l$ and $\{\alpha_l\}$ of a finite rational partition of $J$. By \cite[(2.2)]{TS} the cells $I_l$ have $\chi_b = -1$ and the points have $\chi_b = 1$, which gives the right-hand side.
+\end{proof}
+
+For a power of a single function the corresponding interval of values is not bounded: the outer ray has $\chi_b = 0$. This is the difference between Lemma~\ref{lem:mixed} and the tails of \cite[Proposition~6.2]{TS}, which we restate for pairs. For a pair $(A, G, F)$ and $q \in \Q^+$ put
+\[
+\begin{aligned}
+A^+_q &= \set{x \in A \given G(x) \neq 0,\ \vv(F(x)) > q \vv(G(x))}, \\
+A^-_q &= \set{x \in A \given F(x) \neq 0,\ \vv(F(x)) < q \vv(G(x))},
+\end{aligned}
+\]
+with $\vv(0) = \infty$. Thus $A^+_q$ contains $Z_F \mi Z_G$, and $A^-_q$ contains $Z_G \mi Z_F$.
+
+\begin{lem}\label{lem:tails}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $m \in \Z^+$ and $q \in \Q^+$.
+\end{conditions}
+Then
+\[
+\begin{aligned}
+\Sm{G^m}([A^+_q]) &= \Sm{G^m}([Z_F]) + \sum_{w > q} R_m J_G(w), \\
+\Sm{F^m}([A^-_q]) &= \Sm{F^m}([A]) - \sum_{w \geq q} R_m J_F(w).
+\end{aligned}
+\]
+\end{lem}
+\begin{proof}
+This is the proof of \cite[Proposition~6.2(a)]{TS}, with $A$ in place of $\mdl X$, the exponent $m$ in place of $N$ and $M$, and the threshold $q$. Lemma~\ref{lem:walls}(b) replaces \cite[Proposition~5.1(b)]{TS}. We indicate the two other changes.
+
+To apply \cite[Lemma~6.1]{TS}, extend $G$, respectively $F$, by zero to a function on $\mdl X$ definable over $\C$, and take the domain $D_0 = A \cap \{F \neq 0\}$, respectively $D_0 = A \cap \{G \neq 0\}$. The extension changes neither side of the identity of that lemma.
+
+In the second identity, the complement of $A^-_q$ in the Milnor fiber of $F^m$ is the part where $0 < \vv(G) \leq 1/(mq)$, because $\vv(G) > 0$ on $A$.
+\end{proof}
+
+\subsection{Exact presentations and radial classes}
+
+\begin{defn}\label{defn:uniform:pair}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $\Omega \sub \RV^2$ is a set definable over $\C$.
+\end{conditions}
+The pair admits a \emph{uniform exact presentation on $\Omega$} if there are, definable over $\C$:
+\begin{assertions}
+  \item finitely many families $\bm U_{\nu, u, w} = (U_{\nu, u, w}, p_{\nu, u, w})$ of objects of $\RV[*]$, indexed by $(u, w) \in \Omega$;
+  \item families of bijections, indexed by $(a, b)$ with $(\rv(a), \rv(b)) = (u, w) \in \Omega$,
+  \[
+  \set{x \in A \given G(x) = a,\ F(x) = b} \fun \biguplus_\nu \bb L \bm U_{\nu, u, w}.
+  \]
+\end{assertions}
+For $(q, c) \in \Q^+ \times \C^\times$ with $q = p/r$ in lowest terms we use the sets
+\[
+\begin{aligned}
+\Omega_{q, c} &= \set{(u, w) \in \RV^2 \given \vrv(u), \vrv(w) > 0,\ w^r = c u^p}, \\
+\Omega_q &= \set{(u, w) \in \RV^2 \given \vrv(u), \vrv(w) > 0,\ r\vrv(w) = p\vrv(u)}
+\end{aligned}
+\]
+of \cite[Proposition~5.3]{TS} and the remark following it.
+\end{defn}
+
+For $A = \mdl X$ this is \cite[Definition~5.2]{TS}.
+
+\begin{lem}\label{lem:exc}
+For every pair $(A, G, F)$ there is a finite set $E(A, G, F) \sub \Q^+ \times \C^\times$ such that the pair admits a uniform exact presentation on $\Omega_{q, c}$ for every $(q, c) \notin E(A, G, F)$.
+\end{lem}
+\begin{proof}
+This is the proof of \cite[Proposition~5.3]{TS} and of the remark following it, applied to the family of exact fibers
+\[
+\set{x \in A \given G(x) = a,\ F(x) = b}.
+\]
+This family is definable over $\C$ with the $\VF$-parameters $a$, $b$.
+\end{proof}
+
+\begin{defn}\label{defn:radial}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $q = p/r \in \Q^+$ in lowest terms, and $c \in \C^\times$.
+\end{conditions}
+Put $U = F^r / G^p$ on $A \cap \{GF \neq 0\}$, and
+\[
+A^c_q = \set{x \in A \given GF \neq 0,\ \rv(U(x)) = c}, \quad D^A_q(c) = \Vol(\set{x \in A^c_q \given p\vv(G(x)) = 1}).
+\]
+\end{defn}
+
+On $A^c_q$ the value of $U$ is $0$, so $(\vv(G), \vv(F)) = \gamma'(r, p)$ with $\gamma' = \vv(G)/r > 0$. For $A = \mdl X$, $D^A_q(c)$ is the class $D_q(c)$ of \cite[Definition~7.2]{TS}.
+
+\begin{lem}\label{lem:radial}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $q = p/r \in \Q^+$ in lowest terms, and $c \in \C^\times$.
+\end{conditions}
+Then, with $A^c_q$ and $D^A_q(c)$ as in Definition~\ref{defn:radial}:
+\begin{assertions}
+  \item For every rational polyhedral set $I \sub \Gamma_{>0}$,
+  \[
+  \Vol(\set{x \in A^c_q \given p\vv(G(x)) \in I}) = \chi_b(I) \, D^A_q(c).
+  \]
+  \item For every $\gamma \in \Q^+$,
+  \[
+  \Vol(\set{x \in A^c_q \given p\vv(G(x)) = \gamma}) = D^A_q(c).
+  \]
+  \item $D^A_q(c)$ is a sum of classes $\pm [Z_\nu(\C)] [\G_m]^{k_\nu}$ with constructible sets $Z_\nu$ over $\C$, the trivial actions, and $k_\nu \geq 1$.
+\end{assertions}
+\end{lem}
+\begin{proof}
+This is the proof of \cite[Lemma~7.3(a)]{TS}, with $A$ in place of $\mdl X$: present $A^c_q$ with the leading-term map $\rv \circ G$ by \cite[Lemmas~3.2 and 3.3]{TS}, evaluate the pieces by \cite[Lemma~4.2]{TS} with $\kappa = 0$, and use \cite[Lemma~4.1]{TS} and the fact that the value sets are cones. It gives (a) and (b), and $D^A_q(c)$ as the sum of the classes
+\[
+\chi_b\set{t \in D_\nu \given \ell_\nu(t) = 1} \, [Z_\nu(\C)] [\G_m]^{k_\nu},
+\]
+where $D_\nu \sub \Gamma^{k_\nu}$ is a cone carrying the positive linear function $\ell_\nu$ that represents $p\vv(G)$. A cone carrying a positive linear function is not $\{0\}$, so $k_\nu \geq 1$, which is (c).
+\end{proof}
+
+\section{The decomposition along the Newton polygon}\label{sec:newton}
+
+\subsection{Newton data}
+Throughout this section,
+\[
+P = \sum_{(i, j) \in S} c_{ij} G^i F^j \in \C[G, F], \quad c_{ij} \neq 0,
+\]
+is a nonzero polynomial with $P(0, 0) = 0$, that is, $S$ is a nonempty finite subset of $\N^2 \mi \{(0, 0)\}$. Its Newton polygon is the union of the compact faces of the convex hull of $S + \R_{\geq 0}^2$. Let $V_\kappa = (i_\kappa, j_\kappa)$, $0 \leq \kappa \leq h_P$, be its vertices, ordered so that
+\[
+i_0 > i_1 > \cdots > i_{h_P} \geq 0, \quad 0 \leq j_0 < j_1 < \cdots < j_{h_P},
+\]
+and put $c_\kappa = c_{V_\kappa}$. For $1 \leq \kappa \leq h_P$ the compact edge $e_\kappa = [V_{\kappa - 1}, V_\kappa]$ determines integers $d_\kappa, p_\kappa, r_\kappa \geq 1$ and a slope $q_\kappa$ by
+\[
+V_\kappa - V_{\kappa - 1} = d_\kappa (-p_\kappa, r_\kappa), \quad \gcd(p_\kappa, r_\kappa) = 1, \quad q_\kappa = \frac{p_\kappa}{r_\kappa}.
+\]
+By convexity $q_1 > q_2 > \cdots > q_{h_P} > 0$; we put $q_0 = \infty$ and $q_{h_P + 1} = 0$. The linear form $(i, j) \efun i r_\kappa + j p_\kappa$ is constant on $e_\kappa$; we write $m_\kappa$ for its value there. The points of $S$ on $e_\kappa$ are of the form $V_{\kappa - 1} + k(-p_\kappa, r_\kappa)$, $0 \leq k \leq d_\kappa$, so the part of $P$ on the edge is
+\[
+\sum_{(i, j) \in S \cap e_\kappa} c_{ij} G^i F^j = G^{i_{\kappa - 1}} F^{j_{\kappa - 1}} \, Q_\kappa\big( F^{r_\kappa} / G^{p_\kappa} \big), \quad Q_\kappa(Y) = \sum_{k = 0}^{d_\kappa} c_{V_{\kappa - 1} + k(-p_\kappa, r_\kappa)} Y^k,
+\]
+where the coefficients of points outside $S$ are $0$. The \emph{edge polynomial} $Q_\kappa$ has degree $d_\kappa$, $Q_\kappa(0) = c_{\kappa - 1} \neq 0$ and leading coefficient $c_\kappa$, so its roots lie in $\C^\times$.
+
+For instance, $P = G^N + F^M$ has $h_P = 1$, $V_0 = (N, 0)$, $V_1 = (0, M)$, $q_1 = N/M$, $d_1 = \gcd(N, M)$ and $Q_1 = 1 + Y^{d_1}$.
+
+\subsection{Regions and terms}
+Let $(A, G, F)$ be a pair and put $h = P(G, F)$. For $1 \leq \kappa \leq h_P$ let $U_\kappa = F^{r_\kappa} / G^{p_\kappa}$ on $A \cap \{GF \neq 0\}$. The regions are the following sets.
+\begin{itemize}
+  \item For $0 \leq \kappa \leq h_P$, $\mdl R_\kappa$ is the set of $x \in A$ with $GF \neq 0$ and
+  \[
+  q_{\kappa + 1} \vv(G) < \vv(F) < q_\kappa \vv(G),
+  \]
+  where the upper condition is void for $\kappa = 0$ and the lower one for $\kappa = h_P$. In addition, $\mdl R_0$ contains $Z_F \mi Z_G$ and $\mdl R_{h_P}$ contains $Z_G \mi Z_F$.
+  \item For $1 \leq \kappa \leq h_P$,
+  \[
+  \mdl E_\kappa = \set{x \in A \given GF \neq 0,\ r_\kappa \vv(F) = p_\kappa \vv(G)}, \quad \Sigma_\kappa = \set{x \in \mdl E_\kappa \given i_{\kappa - 1} \vv(G) + j_{\kappa - 1} \vv(F) = 1}.
+  \]
+\end{itemize}
+On $\mdl E_\kappa$ the value of $U_\kappa$ is $0$, so $\rv(U_\kappa)$ is a nonzero residue, which we write $\res(U_\kappa)$.
+
+\begin{defn}\label{defn:terms}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $P$ is as in Section~\ref{sec:newton}, with the regions above and $h = P(G, F)$.
+\end{conditions}
+The terms of $P$ and of the pair are the following classes in $\gmv$.
+\begin{itemize}
+  \item The vertex terms, for $0 \leq \kappa \leq h_P$:
+  \[
+  T_\kappa = \Sm{G^{i_\kappa} F^{j_\kappa}}([\mdl R_\kappa]).
+  \]
+  \item The edge terms, for $1 \leq \kappa \leq h_P$:
+  \[
+  \dot \Psi_\kappa = \Sm{h}([\Sigma_\kappa]), \quad \ddot \Psi_\kappa = \Vol(\set{x \in \Sigma_\kappa \given Q_\kappa(\res(U_\kappa(x))) = 0}).
+  \]
+  \item The contact classes and contact terms, for a root $c$ of $Q_\kappa$:
+  \[
+  C_\kappa(c) = \Sm{h}([A \cap \set{GF \neq 0,\ \vv(U_\kappa - c) > 0}]), \quad K_\kappa(c) = C_\kappa(c) + D^A_{q_\kappa}(c),
+  \]
+  and $K_\kappa = \sum_c K_\kappa(c)$, the sum over the distinct roots of $Q_\kappa$.
+\end{itemize}
+When several polynomials or pairs are present, the terms carry them as indices.
+\end{defn}
+
+\begin{thm}\label{thm:decomp}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $P \in \C[G, F]$ is a nonzero polynomial with $P(0, 0) = 0$, with the Newton data above, and $h = P(G, F)$.
+\end{conditions}
+Then the following hold in $\gmv$.
+\begin{assertions}
+  \item The Milnor fiber of $h$ decomposes as
+  \[
+  \Sm{h}([A]) = \sum_{\kappa = 0}^{h_P} T_\kappa + \sum_{\kappa = 1}^{h_P} \dot \Psi_\kappa + \sum_{\kappa = 1}^{h_P} \sum_{Q_\kappa(c) = 0} C_\kappa(c),
+  \]
+  the last sum over the distinct roots.
+  \item For every edge,
+  \[
+  \ddot \Psi_\kappa = \sum_{Q_\kappa(c) = 0} D^A_{q_\kappa}(c).
+  \]
+  Consequently
+  \[
+  \Sm{h}([A]) = \sum_{\kappa = 0}^{h_P} T_\kappa + \sum_{\kappa = 1}^{h_P} \big( \dot \Psi_\kappa - \ddot \Psi_\kappa \big) + \sum_{\kappa = 1}^{h_P} K_\kappa .
+  \]
+  \item The vertex terms are given by the slice functions of the pair:
+  \begin{itemize}
+    \item if $h_P \geq 1$ and $j_0 = 0$, then
+    \[
+    T_0 = \Sm{G^{i_0}}([Z_F]) + \sum_{w > q_1} R_{i_0} J_G(w);
+    \]
+    \item if $h_P \geq 1$ and $i_{h_P} = 0$, then
+    \[
+    T_{h_P} = \Sm{F^{j_{h_P}}}([A]) - \sum_{w \geq q_{h_P}} R_{j_{h_P}} J_F(w);
+    \]
+    \item if $h_P = 0$ and $V_0$ lies on an axis, then $T_0$ is $\Sm{G^{i_0}}([A])$ or $\Sm{F^{j_0}}([A])$;
+    \item if $i_\kappa, j_\kappa > 0$, then, with the walls $w_1 < \cdots < w_n$ of $W_{\mathrm{sl}}(A, G, F)$ in $(q_{\kappa + 1}, q_\kappa)$ and the open intervals $C_0, \ldots, C_n$ into which they cut it,
+    \[
+    T_\kappa = \sum_{l = 1}^n \mdl A^{V_\kappa}(w_l) - \sum_{l = 0}^n \mdl A^{V_\kappa}(C_l).
+    \]
+  \end{itemize}
+  \item Let $c$ be a simple root of $Q_\kappa$. If the pair admits a uniform exact presentation on $\Omega_{q_\kappa, c}$, in particular if $(q_\kappa, c) \notin E(A, G, F)$, then $C_\kappa(c) = -D^A_{q_\kappa}(c)$, that is, $K_\kappa(c) = 0$.
+  \item The finite sets $W_{\mathrm{sl}}(A, G, F)$ and $E(A, G, F)$ of Lemmas~\ref{lem:walls} and \ref{lem:exc} depend only on the pair, not on $P$.
+\end{assertions}
+\end{thm}
+
+\begin{proof}
+\emph{Step 1: dominant monomials.} We use two properties of the Newton polygon. For $1 \leq \lambda \leq h_P$ put $L_\lambda(i, j) = i r_\lambda + j p_\lambda$; then $L_\lambda \geq m_\lambda$ on $S$, with equality exactly on $S \cap e_\lambda$. Moreover $j \geq j_0$ and $i \geq i_{h_P}$ on $S$; the points of $S$ with $j = j_0$ lie on the horizontal half-line from $V_0$, and those with $i = i_{h_P}$ on the vertical half-line from $V_{h_P}$. In particular, the only point of $S$ that minimizes two of these forms at once, one for each of the two one-dimensional faces of the convex hull of $S + \R^2_{\geq 0}$ that meet at $V_\kappa$, is $V_\kappa$.
+
+Let $x \in A$ with $GF \neq 0$, and put $\alpha = \vv(G(x))$, $\beta = \vv(F(x))$, which are positive elements of $\Gamma$. The monomial $G^i F^j$ has the value $\ell(i, j) = i\alpha + j\beta$.
+
+Suppose that $x \in \mdl R_\kappa$ with $1 \leq \kappa < h_P$. Since $q_{\kappa + 1} < q_\kappa$, the vectors $(r_\kappa, p_\kappa)$ and $(r_{\kappa + 1}, p_{\kappa + 1})$ are linearly independent, and by Cramer's rule in the $\Q$-vector space $\Gamma$,
+\[
+\ell = y_\kappa L_\kappa + y_{\kappa + 1} L_{\kappa + 1}, \quad y_\kappa = \frac{p_{\kappa + 1}\alpha - r_{\kappa + 1}\beta}{r_\kappa p_{\kappa + 1} - r_{\kappa + 1} p_\kappa}, \quad y_{\kappa + 1} = \frac{r_\kappa \beta - p_\kappa \alpha}{r_\kappa p_{\kappa + 1} - r_{\kappa + 1} p_\kappa}.
+\]
+The denominator is negative, and the conditions $q_{\kappa + 1}\alpha < \beta < q_\kappa \alpha$ make both numerators negative, so $y_\kappa, y_{\kappa + 1} > 0$. For $(i, j) \in S$,
+\[
+\ell(i, j) - \ell(V_\kappa) = y_\kappa \big( L_\kappa(i, j) - m_\kappa \big) + y_{\kappa + 1} \big( L_{\kappa + 1}(i, j) - m_{\kappa + 1} \big),
+\]
+with nonnegative integers in the brackets, not both $0$ unless $(i, j) = V_\kappa$. So $V_\kappa$ is the unique point of $S$ at which $\ell$ is minimal. For $\kappa = 0$, respectively $\kappa = h_P$, the same argument applies with the form $j$, respectively $i$, in place of the missing $L$:
+\[
+\ell = \frac{\alpha}{r_1} L_1 + \big( \beta - q_1 \alpha \big) j \ \text{ on } \mdl R_0, \quad \ell = \frac{\beta}{p_{h_P}} L_{h_P} + \Big( \alpha - \frac{\beta}{q_{h_P}} \Big) i \ \text{ on } \mdl R_{h_P},
+\]
+and for $h_P = 0$ we have $\ell = \alpha i + \beta j$ and $S \sub V_0 + \N^2$.
+
+Suppose that $x \in \mdl E_\kappa$. Then $(\alpha, \beta)$ is $\alpha / r_\kappa$ times $(r_\kappa, p_\kappa)$, so $\ell = (\alpha / r_\kappa) L_\kappa$, and the points of $S$ at which $\ell$ is minimal are those on $e_\kappa$.
+
+On $Z_F \mi Z_G$, which lies in $\mdl R_0$, the monomials with $j > 0$ vanish. If $j_0 = 0$, then $V_0$ is the lowest power of $G$ in $P(G, 0)$, so $\rv(h) = c_0 \rv(G^{i_0})$ there; if $j_0 > 0$, then $P(G, 0) = 0$ and $G^{i_0} F^{j_0}$ vanishes there. The points of $Z_G \mi Z_F$, which lie in $\mdl R_{h_P}$, are treated in the same way. Hence
+\begin{equation}\label{eq:vertexrv}
+\rv(h) = c_\kappa \rv(G^{i_\kappa} F^{j_\kappa}) \quad \text{on } \mdl R_\kappa,
+\end{equation}
+both sides being $0$ where the monomial vanishes.
+
+On $\mdl E_\kappa$ we have
+\begin{equation}\label{eq:edgeexp}
+h = G^{i_{\kappa - 1}} F^{j_{\kappa - 1}} \big( Q_\kappa(U_\kappa) + \eps_\kappa \big), \quad \vv(\eps_\kappa) > 0,
+\end{equation}
+where
+\[
+\eps_\kappa = \sum_{(i, j) \in S \mi e_\kappa} c_{ij} G^{i - i_{\kappa - 1}} F^{j - j_{\kappa - 1}},
+\]
+since each monomial off the edge has a larger value than the monomials on it.
+
+\emph{Step 2: (a).} The sets $\mdl R_\kappa$, $0 \leq \kappa \leq h_P$, and $\mdl E_\kappa$, $1 \leq \kappa \leq h_P$, partition $A \mi (Z_G \cap Z_F)$, and $h = 0$ on $Z_G \cap Z_F$ because $P(0, 0) = 0$.
+
+By (\ref{eq:vertexrv}) and \cite[Lemma~4.4]{TS}, the part of the Milnor fiber of $h$ in $\mdl R_\kappa$ has the volume
+\[
+\Vol(\set{x \in \mdl R_\kappa \given c_\kappa \rv(G^{i_\kappa} F^{j_\kappa}) = \rv(t)}) = T_\kappa.
+\]
+
+Let $x \in \mdl E_\kappa$. If $Q_\kappa(\res(U_\kappa(x))) \neq 0$, then by (\ref{eq:edgeexp})
+\[
+\rv(h(x)) = \rv(G^{i_{\kappa - 1}} F^{j_{\kappa - 1}}(x)) \, Q_\kappa(\res(U_\kappa(x))),
+\]
+so $x$ lies in the Milnor fiber of $h$ only if $x \in \Sigma_\kappa$. Conversely, a point of $\Sigma_\kappa$ with $Q_\kappa(\res(U_\kappa(x))) = 0$ has $\vv(h(x)) > 1$. So the part of the Milnor fiber in $\mdl E_\kappa$ where $Q_\kappa(\res U_\kappa) \neq 0$ is its part in $\Sigma_\kappa$, of volume $\dot \Psi_\kappa$.
+
+The rest of the Milnor fiber in $\mdl E_\kappa$ is the disjoint union, over the roots $c$ of $Q_\kappa$, of its parts where $\res(U_\kappa) = c$. For $x$ with $GF \neq 0$ and $c \in \C^\times$, $\res(U_\kappa(x)) = c$ is equivalent to $\vv(U_\kappa(x) - c) > 0$, which implies $x \in \mdl E_\kappa$. So these parts have the volumes $C_\kappa(c)$, and (a) follows.
+
+\emph{Step 3: (b).} On $A^c_{q_\kappa}$ we have
+\[
+(\vv(G), \vv(F)) = \gamma'(r_\kappa, p_\kappa),
+\]
+so
+\[
+i_{\kappa - 1}\vv(G) + j_{\kappa - 1}\vv(F) = \gamma' m_\kappa.
+\]
+Hence
+\[
+\set{x \in \Sigma_\kappa \given \res(U_\kappa(x)) = c} = \set{x \in A^c_{q_\kappa} \given p_\kappa \vv(G(x)) = p_\kappa r_\kappa / m_\kappa}.
+\]
+By Lemma~\ref{lem:radial}(b) its volume is $D^A_{q_\kappa}(c)$. Summing over the roots gives the first assertion of (b), and the second follows from (a).
+
+\emph{Step 4: (c).} If $h_P \geq 1$ and $j_0 = 0$, then $\mdl R_0 = A^+_{q_1}$, and Lemma~\ref{lem:tails} with $m = i_0$ gives $T_0$.
+
+If $h_P \geq 1$ and $i_{h_P} = 0$, then $\mdl R_{h_P} = A^-_{q_{h_P}}$, and Lemma~\ref{lem:tails} with $m = j_{h_P}$ gives $T_{h_P}$.
+
+If $h_P = 0$, then $\mdl R_0 = A \mi (Z_G \cap Z_F)$, which contains the Milnor fiber of $G^{i_0}$ or of $F^{j_0}$.
+
+If $i_\kappa, j_\kappa > 0$, the monomial vanishes on $Z_G \cup Z_F$, and Lemma~\ref{lem:mixed} with $(q', q'') = (q_{\kappa + 1}, q_\kappa)$ gives $T_\kappa$.
+
+\emph{Step 5: (d).} Write $(i, j) = V_{\kappa - 1}$, $(p, r) = (p_\kappa, r_\kappa)$, $q = q_\kappa$, $U = U_\kappa$, and
+\[
+m(u, w) = i\vrv(u) + j\vrv(w) \quad \text{for } u, w \in \RV.
+\]
+
+\emph{The equation for the second function.} Let $(u, w) \in \Omega_{q, c}$ and $a \in u^\sharp$. We show that $b \efun P(a, b)$ is a bijection from $w^\sharp$ onto the ball
+\[
+B(u, w) = \set{z \in \VF \given \vv(z) > m(u, w)}.
+\]
+Fix $b_0 \in w^\sharp$. For $(i', j') \in S$, the term $c_{i'j'} a^{i' - i} b_0^{j' - j}$ has the value $\ell(i', j') - \ell(i, j) \geq 0$ for $\ell = (\vrv(u), \vrv(w))$, with equality exactly on $e_\kappa$, by Step~1. Each $j'$ belongs to at most one point of $e_\kappa$, and $\res(b_0^r / a^p) = w^r/u^p = c$. So, for $y \in 1 + \MM$, the residue of $P(a, b_0 y) / a^i b_0^j$ is $Q_\kappa(c) = 0$, and $P(a, b) \in B(u, w)$ for every $b \in w^\sharp$. Conversely, let $z \in B(u, w)$ and
+\[
+\begin{aligned}
+\Phi(y) &= \frac{P(a, b_0 y) - z}{a^i b_0^j} \\
+ &= \sum_{(i', j') \in S} c_{i'j'} \, a^{i' - i} b_0^{j' - j} \, y^{j'} - \frac{z}{a^i b_0^j}.
+\end{aligned}
+\]
+It has integral coefficients, and its reduction is
+\[
+\begin{aligned}
+\bar \Phi(y) &= \sum_{k = 0}^{d_\kappa} c_{V_{\kappa - 1} + k(-p, r)} \, c^k y^{j + kr} \\
+ &= y^j \, Q_\kappa(c y^r).
+\end{aligned}
+\]
+It vanishes at $y = 1$, with the derivative
+\[
+\bar \Phi'(1) = j Q_\kappa(c) + r c \, Q_\kappa'(c) = r c \, Q_\kappa'(c) \neq 0,
+\]
+because $c$ is a simple root and the residue characteristic is $0$. By Hensel's lemma $\Phi$ has exactly one root in $1 + \MM$, so there is exactly one $b \in w^\sharp$ with $P(a, b) = z$. The graph of this bijection is defined by $\rv(b) = w$ and $P(a, b) = z$, so it is definable over $\C$, uniformly in $(u, w, a)$, without the choice of $b_0$.
+
+\emph{Two presentations.} Let $\mdl C$ be the set of $x \in A$ with $GF \neq 0$, $\vv(U(x) - c) > 0$ and $\rv(h(x)) = \rv(t)$, so that $C_\kappa(c) = \Vol(\mdl C)$. For $x \in \mdl C$ we have $\rv(U(x)) = c$, so
+\[
+(\rv(G(x)), \rv(F(x))) \in \Omega_{q, c},
+\]
+and, by (\ref{eq:edgeexp}),
+\[
+\begin{aligned}
+1 &= \vv(h(x)) \\
+ &= m(\rv(G(x)), \rv(F(x))) + \vv\big( Q_\kappa(U(x)) + \eps_\kappa(x) \big),
+\end{aligned}
+\]
+with a positive last term; so $0 < m < 1$.
+
+Fix one of the families $\bm U_{\nu, u, w}$ of a uniform exact presentation on $\Omega_{q, c}$, written as in Definition~\ref{defn:uniform:pair}, and put
+\[
+\mdl V_\nu = \set{(u, w, \xi) \given (u, w) \in \Omega_{q, c},\ \xi \in U_{\nu, u, w}}.
+\]
+We present the parts of $\mdl C$ and of the set $\mdl C'$ below that are carried by this family; summing over the finitely many $\nu$ then gives $\Vol(\mdl C) = \Vol(\mdl C')$. Let $(u, w, \xi) \in \mdl V_\nu$ with $0 < m(u, w) < 1$, $a \in u^\sharp$, $z \in \rv(t)^\sharp$ and lifting coordinates over $p_{\nu, u, w}(\xi)$. Since $\vv(z) = 1 > m(u, w)$, there is a unique $b \in w^\sharp$ with $P(a, b) = z$. The corresponding point $x$ of the exact fiber over $(a, b)$ satisfies $h(x) = z$ and $\rv(U(x)) = w^r / u^p = c$, so $x \in \mdl C$. Therefore this part of $\mdl C$ is presented by the $\RV$-data
+\[
+\set{(u, w, \xi, \rv(t)) \given (u, w, \xi) \in \mdl V_\nu,\ 0 < m(u, w) < 1},
+\]
+with the lifting coordinates $a$, $z$ and those over $p_{\nu, u, w}(\xi)$; the designated map is finite-to-one because $w$ has at most $r$ values over $u$.
+
+The same data without the constant coordinate $\rv(t)$, with the lifting coordinates $a$, $b$ and those over $p_{\nu, u, w}(\xi)$, present the corresponding part of
+\[
+\mdl C' = \set{x \in A^c_q \given 0 < i\vv(G(x)) + j\vv(F(x)) < 1}.
+\]
+The two underlying $\RV$-sets are in definable bijection, so the two parts have the same volume \cite[(2.1)]{TS}.
+
+\emph{Integration along the ray.} On $A^c_q$ we have
+\[
+i\vv(G) + j\vv(F) = \gamma' m_\kappa = \frac{m_\kappa}{pr} \, p\vv(G),
+\]
+so $\mdl C'$ is the part of $A^c_q$ where $p\vv(G)$ lies in the bounded open interval $(0, pr/m_\kappa)$. By Lemma~\ref{lem:radial}(a) and \cite[(2.2)]{TS},
+\[
+\begin{aligned}
+C_\kappa(c) &= \Vol(\mdl C') \\
+ &= \chi_b\big( (0, pr/m_\kappa) \big) \, D^A_q(c) \\
+ &= -D^A_q(c).
+\end{aligned}
+\]
+The last assertion of (d) is Lemma~\ref{lem:exc}.
+
+\emph{Step 6: (e).} The sets are constructed in Lemmas~\ref{lem:walls} and \ref{lem:exc} from the pair alone, and Lemma~\ref{lem:walls}(a) holds for every monomial.
+\end{proof}
+
+The argument of Step~5 is that of \cite[Theorem~7.6]{TS}. The new point is the form of Hensel's lemma for a simple root of an arbitrary edge polynomial, in the presence of an arbitrary remainder $\eps_\kappa$.
+
+\begin{rem}\label{rem:multipleroot}
+The decomposition (b) holds for every $P$, at all slopes. Assertion (d) concerns simple roots only: at a root of multiplicity $\mu > 1$ the reduction $\bar \Phi$ has a root of multiplicity $\mu$ at $y = 1$, and the representative $b$ is not a function of $(a, z)$. These contact classes are computed in Sections~\ref{sec:tree} and \ref{sec:mult}.
+\end{rem}
+
+\begin{rem}\label{rem:separate}
+Suppose that $X = X' \times X''$, $o = (o', o'')$, and that $g$ and $f$ are pulled back from $X'$ and $X''$. Then $E(\mdl X, g, f) = \0$ \cite[Example~11.1]{TS}: the pair admits a uniform exact presentation on all of $(\RV^{\circ\circ})^2$. The same holds at every node of the Newton tree of Section~\ref{sec:tree}. Indeed, by Lemma~\ref{lem:subst}(a) below, the exact fibers of the pair of a node are exact fibers of $(g, f)$. At every node $v$ other than the root, the leading terms of $g$ and $f$ on $A_v$ are functions of $\rv(F_v)$, by Step~1 of the proof of Proposition~\ref{prop:finite}. So for separate variables all the contact terms at simple roots vanish.
+\end{rem}
+
+\subsection{Comparison with \cite{TS}}
+
+\begin{cor}\label{cor:TS}
+Suppose that
+\begin{conditions}
+  \item $g$, $f$ are regular functions on $X$ with $g(o) = f(o) = 0$,
+  \item Theorem~\ref{thm:decomp} is applied to the pair $(\mdl X, g, f)$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item for $P = G^N + F^M$, Theorem~\ref{thm:decomp}(b),(c) is \cite[Theorem~8.1(a)]{TS} term by term:
+  \[
+  T_0 = T_g, \quad T_1 = T_f, \quad \dot \Psi_1 - \ddot \Psi_1 = -\Psi(B_{N,M}), \quad K_1 = K_q(d),
+  \]
+  with $T_g$, $T_f$ as in \cite[Proposition~6.2]{TS}, $q = N/M$ and $d = \gcd(N, M)$;
+  \item for $P = G^N + P_1(F)$ with $P_1$ as in \cite[Proposition~9.1]{TS}, Theorem~\ref{thm:decomp}(b),(c) is \cite[Proposition~9.1(a)]{TS} term by term.
+\end{assertions}
+\end{cor}
+\begin{proof}
+(a) Here $h_P = 1$, $V_0 = (N, 0)$, $V_1 = (0, M)$ and $Q_1 = 1 + Y^d$. Theorem~\ref{thm:decomp}(c) and \cite[Proposition~6.2(a)]{TS} give the same tails.
+
+The slice $\Sigma_1$ is the slice $N\vv(g) = M\vv(f) = 1$. So $\dot \Psi_1 = \dot \Psi(B_{N,M})$ by \cite[(7.1)]{TS}, and by \cite[Lemma~7.3(b)]{TS}
+\[
+\begin{aligned}
+\ddot \Psi_1 &= \sum_{c^d = -1} D_q(c) \\
+ &= \ddot \Psi(B_{N,M});
+\end{aligned}
+\]
+thus $\dot \Psi_1 - \ddot \Psi_1 = -\Psi(B_{N,M})$.
+
+Finally, $h = g^N(1 + U^d)$, and on $\vv(U - c) > 0$ with $c^d = -1$
+\[
+\rv(1 + U^d) = d c^{d - 1} \rv(U - c),
+\]
+so $C_1(c) = C_q(c; N)$ by \cite[Lemma~4.4]{TS}, as in the proof of \cite[Theorem~8.1]{TS}.
+
+(b) Write the lowest term of $P_1$ as $c_2 F^M$. The Newton polygon of $G^N + P_1(F)$ is the edge from $(N, 0)$ to $(0, M)$, with $Q_1 = 1 + c_2 Y^d$, and the higher powers of $F$ lie above it. The tails are those of \cite[Proposition~9.1]{TS}.
+
+On $\Sigma_1$ the higher powers of $f$ have values larger than $1$, so by \cite[Lemma~4.7(a)]{TS}
+\[
+\begin{aligned}
+\dot \Psi_1 &= \Sm{g^N + c_2 f^M}([\Sigma_1]) \\
+ &= \dot \Psi(B^{c_2}_{N,M}),
+\end{aligned}
+\]
+and, as in the proof of \cite[Proposition~9.1]{TS},
+\[
+\begin{aligned}
+\ddot \Psi_1 &= \sum_{c_2 c^d = -1} D_q(c) \\
+ &= \ddot \Psi(B^{c_2}_{N,M}).
+\end{aligned}
+\]
+The contact classes $C_1(c)$ are the classes $C_{q, P}(c; N)$ of \cite[Proposition~9.1]{TS}.
+\end{proof}
+
+Of the hypotheses of Corollary~\ref{cor:TS}, \cite[Theorem~8.1]{TS} only needs $g(o) = 0$. Here both vanishings are used: the pair takes values in $\MM$, which is used in Step~1 of the proof of Theorem~\ref{thm:decomp} and in Lemma~\ref{lem:tails}.
+
+\section{The Newton substitution and the Newton tree}\label{sec:tree}
+
+\begin{conv}\label{conv:bezout}
+For coprime positive integers $p$, $r$ let $(a_0, b_0)$ be the unique pair of integers with
+\[
+a_0 r + b_0 p = 1, \quad 0 \leq a_0 < p.
+\]
+For $p = 1$ this is $(a_0, b_0) = (0, 1)$. This choice is used at every node below, so that the Newton tree is determined by $P$.
+\end{conv}
+
+\begin{lem}\label{lem:subst}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair and $P$ is as in Section~\ref{sec:newton},
+  \item $e_\kappa$ is an edge of $P$, with $(p, r) = (p_\kappa, r_\kappa)$, $U = U_\kappa$ and $(a_0, b_0)$ as in Convention~\ref{conv:bezout},
+  \item $c$ is a root of $Q_\kappa$ of multiplicity $\mu \geq 1$.
+\end{conditions}
+Put
+\[
+A_1 = \set{x \in A \given GF \neq 0,\ \vv(U(x) - c) > 0}, \quad G_1 = U - c, \quad F_1 = G^{a_0} F^{b_0} \quad \text{on } A_1,
+\]
+and
+\[
+k_0 = \min \set{ j a_0 - i b_0 \given (i, j) \in S }, \quad P_1(G_1, F_1) = c^{k_0} \sum_{(i, j) \in S} c_{ij} \, F_1^{ir + jp} \, (c + G_1)^{j a_0 - i b_0 - k_0}.
+\]
+Then:
+\begin{assertions}
+  \item $(A_1, G_1, F_1)$ is a pair, $F_1$ has no zeros on $A_1$, and on $A_1$
+  \[
+  G^i F^j = F_1^{ir + jp} \, U^{j a_0 - i b_0} \quad \text{for all } i, j \in \Z;
+  \]
+  \item $P_1 \in \C[G_1, F_1]$, and on $A_1$
+  \[
+  P(G, F) = (U/c)^{k_0} \, P_1(G_1, F_1), \quad \rv(U/c) = 1;
+  \]
+  in particular
+  \[
+  C_\kappa(c) = \Sm{P_1(G_1, F_1)}([A_1]);
+  \]
+  \item $P_1(0, 0) = 0$; the terms of $P_1$ of least degree in $F_1$ have the degree $m_\kappa$, and their sum is
+  \[
+  c^{k_0} F_1^{m_\kappa} (c + G_1)^{k_1} Q_\kappa(c + G_1), \quad k_1 \geq 0;
+  \]
+  so the first vertex of the Newton polygon of $P_1$ is $(\mu, m_\kappa)$, and every root of every edge polynomial of $P_1$ has multiplicity at most $\mu$.
+\end{assertions}
+\end{lem}
+
+\begin{proof}
+(a) On $A_1$ the residue of $U$ is $c \neq 0$, so $r\vv(F) = p\vv(G)$, that is, $(\vv(G), \vv(F)) = \gamma'(r, p)$ with $\gamma' > 0$, and
+\[
+\vv(F_1) = (a_0 r + b_0 p) \gamma' = \gamma' > 0.
+\]
+Also $\vv(G_1) > 0$ by definition. In $F_1^{n} U^{k}$ the exponents of $G$ and $F$ are $a_0 n - pk$ and $b_0 n + rk$. For $n = ir + jp$ and $k = j a_0 - i b_0$ they are $i(a_0 r + b_0 p) = i$ and $j(a_0 r + b_0 p) = j$.
+
+(b) The exponents $j a_0 - i b_0 - k_0$ are nonnegative, so $P_1$ is a polynomial. By (a) and $U = c + G_1$,
+\[
+\begin{aligned}
+P(G, F) &= \sum_{(i, j) \in S} c_{ij} F_1^{ir + jp} U^{j a_0 - i b_0} \\
+ &= U^{k_0} \sum_{(i, j) \in S} c_{ij} F_1^{ir + jp} (c + G_1)^{j a_0 - i b_0 - k_0} \\
+ &= (U/c)^{k_0} P_1(G_1, F_1).
+\end{aligned}
+\]
+Since $\rv(U) = c$ on $A_1$, we have $\rv(U/c) = 1$, and so, on $A_1$,
+\[
+\rv(P(G, F)) = \rv(P_1(G_1, F_1)),
+\]
+both sides being $0$ together. So the Milnor fibers of $P(G, F)$ and of $P_1(G_1, F_1)$ in $A_1$ are the same set, and the last assertion of (b) is the definition of $C_\kappa(c)$.
+
+(c) Since $p, r \geq 1$, we have $ir + jp \geq 1$ for $(i, j) \neq (0, 0)$, so $P_1$ has no constant term.
+
+The linear form $(i, j) \efun ir + jp$ is minimal on $S$ exactly at the points of $e_\kappa$, where it equals $m_\kappa$. For $(i, j) = V_{\kappa - 1} + k(-p, r)$ we have $j a_0 - i b_0 = k_e + k$, with $k_e = j_{\kappa - 1} a_0 - i_{\kappa - 1} b_0$. So the terms of degree $m_\kappa$ in $F_1$ sum to
+\[
+c^{k_0} F_1^{m_\kappa} \sum_{k = 0}^{d_\kappa} c_{V_{\kappa - 1} + k(-p, r)} (c + G_1)^{k_e + k - k_0} = c^{k_0} F_1^{m_\kappa} (c + G_1)^{k_1} Q_\kappa(c + G_1),
+\]
+with $k_1 = k_e - k_0 \geq 0$.
+
+The factor $(c + G_1)^{k_1}$ does not vanish at $G_1 = 0$, and $Q_\kappa(c + G_1)$ has order $\mu$ there. So no term of $P_1$ has a degree in $F_1$ below $m_\kappa$, and among those of degree $m_\kappa$ the least exponent of $G_1$ is $\mu$: the point $(\mu, m_\kappa)$ is the first vertex of the Newton polygon of $P_1$, and the other vertices have smaller exponents of $G_1$.
+
+Along an edge of direction $d'(-p', r')$ the exponent of $G_1$ decreases by $d'p' \geq d'$, and these decreases add up to at most $\mu$. The degree of the edge polynomial is $d'$, which bounds the multiplicities of its roots.
+\end{proof}
+
+The substitution is the Newton transformation of the Newton algorithm for plane curves \cite{CNR:curves}, written in terms of the pair. For the universal pair of Proposition~\ref{prop:finite} below it is the change of coordinates
+\[
+(G, F) \efun (U - c, G^{a_0} F^{b_0}).
+\]
+
+\begin{defn}\label{defn:tree}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $P$ is as in Section~\ref{sec:newton}.
+\end{conditions}
+The \emph{Newton tree} $\mathcal T = \mathcal T(P)$ is the rooted tree defined as follows.
+\begin{itemize}
+  \item Its nodes are quadruples $v = (A_v, G_v, F_v, P_v)$ of a pair and a polynomial as in Section~\ref{sec:newton}; the root is $(A, G, F, P)$.
+  \item A node $v$ has one child for each edge $e_\kappa$ of $P_v$ and each root $c$ of $Q^v_\kappa$ of multiplicity at least $2$: the quadruple $(A_1, G_1, F_1, P_1)$ of Lemma~\ref{lem:subst}, formed with $(A_v, G_v, F_v)$, $P_v$, $e_\kappa$ and $c$.
+\end{itemize}
+Simple roots give no child. The terms $T^v_\kappa$, $\dot \Psi^v_\kappa$, $\ddot \Psi^v_\kappa$, $C^v_\kappa(c)$, $K^v_\kappa(c)$ of a node are those of Definition~\ref{defn:terms} for the pair $(A_v, G_v, F_v)$ and the polynomial $P_v$, with the slopes $q^v_\kappa$.
+\end{defn}
+
+The polynomials $P_v$ and the shape of the tree depend only on $P$, not on the pair: the edges, the roots and their multiplicities are read off $P_v$, and $P_{v,1}$ is determined by $P_v$, the edge, the root and Convention~\ref{conv:bezout}. The pairs of the nodes are obtained from those of the universal pair by pulling back along $(G, F)$.
+
+\begin{thm}\label{thm:tree}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $P$ is as in Section~\ref{sec:newton}, and $\mathcal T$ is its Newton tree.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item Let $\mathcal T_0$ be a finite subtree of $\mathcal T$ that contains the root and, with each node, either all or none of its children. Then
+  \[
+  \Sm{P(G, F)}([A]) = \sum_{v \in \mathcal T_0} \Big( \sum_\kappa T^v_\kappa + \sum_\kappa \dot \Psi^v_\kappa + \sum_\kappa \sum_{c \text{ simple}} C^v_\kappa(c) \Big) + \sum_{v \in \partial \mathcal T_0} \sum_\kappa \sum_{c \text{ multiple}} C^v_\kappa(c),
+  \]
+  where $\partial \mathcal T_0$ is the set of leaves of $\mathcal T_0$ that have children in $\mathcal T$.
+  \item If $\mathcal T$ is finite, then
+  \[
+  \Sm{P(G, F)}([A]) = \sum_{v \in \mathcal T} \Big( \sum_\kappa T^v_\kappa + \sum_\kappa \dot \Psi^v_\kappa - \sum_\kappa \sum_{c \text{ simple}} D^{A_v}_{q^v_\kappa}(c) \Big) + \sum_{v \in \mathcal T} \sum_\kappa \sum_{c \text{ simple}} K^v_\kappa(c),
+  \]
+  and $K^v_\kappa(c) = 0$ unless $(q^v_\kappa, c) \in E(A_v, G_v, F_v)$.
+\end{assertions}
+In both formulas $c$ runs over the distinct roots of $Q^v_\kappa$ that are simple, respectively multiple.
+\end{thm}
+\begin{proof}
+(a) By induction on the number of nodes of $\mathcal T_0$. For the root alone this is Theorem~\ref{thm:decomp}(a). If the children of a leaf $v$ of $\mathcal T_0$ are added, each term $C^v_\kappa(c)$ with $c$ multiple is replaced, by Lemma~\ref{lem:subst}(b), by the class
+\[
+\Sm{P_{v,1}(G_{v,1}, F_{v,1})}([A_{v,1}])
+\]
+of the corresponding child, to which Theorem~\ref{thm:decomp}(a) applies.
+
+(b) Take $\mathcal T_0 = \mathcal T$ in (a), so that the last sum is empty. Add and subtract $\sum D^{A_v}_{q^v_\kappa}(c)$ over the simple roots. The vanishing of $K^v_\kappa(c)$ outside $E(A_v, G_v, F_v)$ is Theorem~\ref{thm:decomp}(d) at the node $v$.
+\end{proof}
+
+\begin{prop}\label{prop:finite}
+Let $P$ be as in Section~\ref{sec:newton}.
+\begin{assertions}
+  \item Along a path of $\mathcal T(P)$, the multiplicities of the roots at which the successive nodes are created do not increase.
+  \item If $P$ has no multiple factor in $\C[G, F]$, then $\mathcal T(P)$ is finite.
+\end{assertions}
+\end{prop}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:subst}(c).
+
+For (b), by the remark after Definition~\ref{defn:tree} we may use the \emph{universal pair}: $A = \MM^2$, the tube of the origin in $\A^2$, with $G$ and $F$ the coordinates.
+
+\emph{Step 1: the sets of the nodes.} The map
+\[
+(G, F) \efun (U, w) = (F^r / G^p, G^{a_0} F^{b_0})
+\]
+is a bijection of $(\VF^\times)^2$, with inverse
+\[
+G = w^r U^{-b_0}, \quad F = w^p U^{a_0}.
+\]
+It maps $A_1$ onto
+\[
+\set{U \given \vv(U - c) > 0} \times (\MM \mi \{0\}),
+\]
+because $U$ is then a unit and $w^r U^{-b_0}$, $w^p U^{a_0}$ lie in $\MM \mi \{0\}$. So $(G_1, F_1)$ is a bijection from $A_1$ onto $\MM \times (\MM \mi \{0\})$, and on $A_1$
+\[
+\rv(G) = \rv(F_1)^r c^{-b_0}, \quad \rv(F) = \rv(F_1)^p c^{a_0}.
+\]
+By induction, for every node $v$ other than the root, the map $(G_v, F_v)$ is a bijection
+\[
+A_v \fun \MM \times (\MM \mi \{0\}),
+\]
+and the leading terms of $G$ and $F$ are functions of $\rv(F_v)$ on $A_v$. By Lemma~\ref{lem:subst}(b), $P = \epsilon_v P_v(G_v, F_v)$ on $A_v$ for a function $\epsilon_v$ without zeros.
+
+\emph{Step 2: counting roots.} Let $v$ be a node other than the root, created at a root of multiplicity $\mu$, so that the first vertex of $P_v$ is $(i_0, j_0) = (\mu, m)$ by Lemma~\ref{lem:subst}(c). Let $w_0 \in \MM \mi \{0\}$. For each $i$ such that $(i, j)$ lies in the support of $P_v$ for some $j$, let $j_{\min}(i)$ be the least such $j$. The coefficient of $G^i$ in $P_v(G, w_0)$ is a sum of terms $c_{ij} w_0^j$ of distinct values. Hence it is nonzero and has value $j_{\min}(i) \vv(w_0)$. For all remaining indices $i$ the coefficient is $0$. The least value of a nonzero coefficient is therefore $j_0 \vv(w_0)$, and the least index attaining it is $i_0 = \mu$.
+
+Normalize $P_v(G, w_0)$ by a coefficient of least value, factor it into linear factors over the algebraically closed field $\VF$, keep the factors $G - \alpha$ with $\vv(\alpha) \geq 0$, and write the others as $(-\alpha)(1 - G/\alpha)$. The polynomial factors obtained have integral coefficients and nonzero reductions, so by Gauss's lemma the remaining scalar is a unit. Comparing the orders at $0$ of the reductions shows that $P_v(G, w_0)$ has exactly $\mu$ roots in $\MM$, counted with multiplicity.
+
+\emph{Step 3: the roots are simple.} At the root, $P$ is squarefree in $\C[G, F]$, hence in $\C[G, F^{\pm 1}]$.
+
+Suppose that $P_v$ is squarefree in $\C[G_v, F_v^{\pm 1}]$, and let $v_1$ be a child of $v$ at the edge of slope $p/r$ and the root $c$. Inverting $G_v$ and changing coordinates unimodularly as in Step~1 gives
+\[
+\begin{aligned}
+\C[G_v^{\pm 1}, F_v^{\pm 1}] &\cong \C[U^{\pm 1}, w^{\pm 1}] \\
+ &= \C[G_{v_1}, (c + G_{v_1})^{-1}, F_{v_1}^{\pm 1}],
+\end{aligned}
+\]
+and $P_{v_1}$ differs from the image of $P_v$ by a unit of this ring, so it is squarefree there.
+
+In $\C[G_{v_1}, F_{v_1}^{\pm 1}]$ the only prime inverted by this localization is $c + G_{v_1}$, and it does not divide $P_{v_1}$: by the definition of $P_{v_1}$,
+\[
+P_{v_1}(-c, F_{v_1}) = c^{k_0} \sum_{j a_0 - i b_0 = k_0} c_{ij} F_{v_1}^{ir + jp} \neq 0,
+\]
+because the map
+\[
+(i, j) \efun (ir + jp, j a_0 - i b_0)
+\]
+has determinant $1$, so the terms of this sum have distinct degrees, and at least one point of the support attains $k_0$. Hence $P_{v_1}$ is squarefree in $\C[G_{v_1}, F_{v_1}^{\pm 1}]$. By induction this holds at every node.
+
+Passing to $\C(F_v)[G_v]$ inverts only polynomials in $F_v$, so $P_v$ is squarefree there, and, in characteristic zero, its roots in an algebraic closure of $\C(F_v)$ are simple. If $w_0 \in \MM$ is transcendental over $\C$, substituting $w_0$ for $F_v$ identifies $\C(F_v)$ with $\C(w_0)$, so the roots of $P_v(G, w_0)$ in $\VF$ are simple.
+
+\emph{Step 4: a step at constant multiplicity.} Let $v$ be a node other than the root, created at multiplicity $\mu$, and $v'$ a child of $v$ at an edge of direction $d(-p, r)$ and a root of multiplicity $\mu'$. By Lemma~\ref{lem:subst}(c), $\mu' \leq d \leq dp \leq \mu$. If $\mu' = \mu$, then $p = 1$ and $d = \mu$, so $F_{v'} = F_v$ by Convention~\ref{conv:bezout}, and on $A_{v'}$
+\[
+G_v = \frac{F_v^{\,r}}{c + G_{v'}}.
+\]
+For fixed $F_v = w_0$ of value $\gamma_0 > 0$, two points with $G_{v'}$-coordinates $y$, $y'$ in $\MM$ therefore have $G_v$-coordinates whose difference has the value
+\[
+r\gamma_0 + \vv(y - y') \geq \gamma_0 + \vv(y - y'),
+\]
+since $c + y$ and $c + y'$ are units.
+
+\emph{Step 5: conclusion.} Suppose that $\mathcal T(P)$ is infinite. It is finitely branching, so it has an infinite path $v_0, v_1, v_2, \ldots$ from the root. By (a) the multiplicities $\mu_n$ at which the $v_n$ are created, $n \geq 1$, are eventually constant, equal to some $\mu \geq 2$, say for $n \geq n_0 \geq 1$. By Step~4 all the functions $F_{v_n}$, $n \geq n_0$, agree on the successive sets.
+
+Take $w_0 = t$, which is transcendental over $\C$, with $\gamma_0 = 1$. For $n > n_0$, by Steps~2 and 3 there are $\mu$ distinct points of $A_{v_n}$ with $F_{v_n} = t$ and $P_{v_n}(G_{v_n}, t) = 0$. By Step~1 their $G_{v_{n_0}}$-coordinates are $\mu$ distinct roots in $\MM$ of the polynomial $P_{v_{n_0}}(\,\cdot\,, t)$, which does not depend on $n$. By Step~4 the differences of these roots have values at least $n - n_0$. The coefficients of $P_{v_{n_0}}(\,\cdot\,, t)$ lie in $\C(t)$, so all its roots lie in the algebraically closed field of Puiseux series \cite[\S~2.1]{TS}, and the values of the nonzero differences of its roots form a finite set of rational numbers. For $n - n_0$ larger than all of them this is a contradiction.
+\end{proof}
+
+\section{Multiple factors}\label{sec:mult}
+
+If $P$ has a multiple factor, a branch of $P = 0$ may produce a multiple edge root at every node of an infinite path, so the tree of $P$ may be infinite. We evaluate the contact class at a root that is simple for the reduced polynomial, and use the tree of the reduced polynomial.
+
+\begin{defn}\label{defn:Dmu}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $q = p/r \in \Q^+$ in lowest terms, and $U = F^r / G^p$ on $A \cap \{GF \neq 0\}$.
+\end{conditions}
+\begin{enumerate}
+  \item For a nonzero $R \in \C[G, F]$, its \emph{initial form of slope $q$} is the sum $R_q$ of its terms $c_{ij} G^i F^j$ with $ir + jp$ minimal. We write
+  \[
+  R_q = G^{i_R} F^{j_R} \, Q_R(F^r / G^p), \quad Q_R \in \C[Y], \quad Q_R(0) \neq 0,
+  \]
+  and, for $u, w \in \RV$,
+  \[
+  m_R(u, w) = i_R \vrv(u) + j_R \vrv(w).
+  \]
+  \item Suppose moreover that
+  \begin{conditions}
+    \setcounter{enumi}{2}
+    \item $\mu \geq 1$ and $c \in \C^\times$,
+    \item $P'' \in \C[G, F]$ is nonzero with $Q_{P''}(c) \neq 0$.
+  \end{conditions}
+  For $\gamma \in \Q^+$ put
+  \[
+  \hat A^\gamma = \set{(x, y) \in A \times \VF^\times \given GF \neq 0,\ \rv(U(x)) = c,\ p\vv(G(x)) = \gamma},
+  \]
+  and consider the function
+  \[
+  H(x, y) = y^\mu P''(G(x), F(x)).
+  \]
+  The class $D^{A, \mu}_q(c; P'')$ is $\Sm{H}([\hat A^1])$.
+\end{enumerate}
+\end{defn}
+
+If $R(0, 0) \neq 0$, then $R_q$ is the constant $R(0, 0)$. If $R(0, 0) = 0$, then $(i_R, j_R) \neq (0, 0)$, because $G^{i_R} F^{j_R}$ is a term of $R$. If $A \sub \VF^k$, the set $\hat A^\gamma$ is a subset of $\VF^{k + 1}$ definable over $\bb S_0$, and its class is formed as explained in Section~\ref{sec:pairs}.
+
+\begin{thm}\label{thm:mult}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair and $q = p/r$, $U$ are as in Definition~\ref{defn:Dmu},
+  \item $P = P'^{\mu} P''$ with $\mu \geq 1$, nonzero $P', P'' \in \C[G, F]$ and $P'(0, 0) = 0$,
+  \item $c \in \C^\times$ is a simple root of $Q_{P'}$ and $Q_{P''}(c) \neq 0$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item for every $\gamma \in \Q^+$, and for $\mu = 1$,
+  \[
+  \Sm{H}([\hat A^\gamma]) = D^{A, \mu}_q(c; P''), \quad D^{A, 1}_q(c; P'') = D^A_q(c);
+  \]
+  \item if the pair admits a uniform exact presentation on $\Omega_{q, c}$, then
+  \[
+  \Sm{P(G, F)}([A \cap \set{GF \neq 0,\ \vv(U - c) > 0}]) = -D^{A, \mu}_q(c; P'').
+  \]
+\end{assertions}
+For $\mu = 1$ and $P'' = 1$, (b) is Theorem~\ref{thm:decomp}(d).
+\end{thm}
+
+\begin{proof}
+(a) \emph{Step 1: a presentation.} Let $A^c = A^c_q$ and $\hat A = A^c \times \VF^\times$, both definable over $\C$. On $A^c$ the leading term of $P''(G, F)$ is
+\[
+\rv(P''(G, F)) = Q_{P''}(c) \, \rv(G)^{i_{P''}} \rv(F)^{j_{P''}} \neq 0,
+\]
+as in Step~1 of (b) below. Present $A^c$ by \cite[Lemmas~3.2 and 3.3]{TS} over $\C$, with the leading-term map $(\rv \circ G, \rv \circ P''(G, F))$: pieces $Z_\nu \times D_\nu^\sharp$ with cones $D_\nu \sub \Gamma^{k_\nu}$, on which $\vv(G) = \sigma_\nu(s')$ for a linear function $\sigma_\nu$, positive on $D_\nu$, and $\rv(P''(G, F)) = h_\nu(z) u^{a_\nu}$. The product with the trivial presentation of $\VF^\times$, by the leading term $\rho$ of $y$, presents $\hat A$, and $H$ has the leading term $h_\nu(z) u^{a_\nu} \rho^\mu$. Let $\tau$ denote the value of $\rho$. By \cite[Corollary~4.3]{TS}, applied as in the proof of \cite[Lemma~4.5(a)]{TS}, for every rational polyhedral set $I \sub \Gamma_{>0}$
+\begin{equation}\label{eq:Dmu}
+\Sm{H}([\hat A \cap \set{\vv(G) \in I}]) = \sum_\nu \chi_b\set{(s', \tau) \given s' \in D_\nu,\ a_\nu \cdot s' + \mu\tau = 1,\ \sigma_\nu(s') \in I} \, E_\nu,
+\end{equation}
+with classes $E_\nu$ that do not depend on $I$.
+
+\emph{Step 2: constancy along the ray.} The value $\tau$ is determined by $s'$, so the polyhedral set in (\ref{eq:Dmu}) is in rational affine bijection with $\set{s' \in D_\nu \given \sigma_\nu(s') \in I}$. By \cite[Lemma~4.1]{TS} its bounded Euler characteristic is $\int_I b_\nu(s) \, d\chi_b(s)$, with
+\[
+b_\nu(s) = \chi_b\set{s' \in D_\nu \given \sigma_\nu(s') = s}.
+\]
+Since $D_\nu$ is a cone and $\sigma_\nu$ is linear, $b_\nu$ takes the same value $b_\nu$ at all positive rational points. By \cite[Lemma~4.1(a)]{TS} it is a constructible function defined over $\Q$, so it is constant on the open intervals between the points of a finite subset of $\Q$, each of which contains rational points. Hence $b_\nu$ is constant on $\Gamma_{>0}$, and
+\begin{equation}\label{eq:Dmuconst}
+\Sm{H}([\hat A \cap \set{\vv(G) \in I}]) = \chi_b(I) \sum_\nu b_\nu E_\nu.
+\end{equation}
+Taking $I = \{1/p\}$ identifies $\sum_\nu b_\nu E_\nu$ with $\Sm{H}([\hat A^1]) = D^{A, \mu}_q(c; P'')$, and taking $I = \{\gamma/p\}$ gives the first assertion of (a).
+
+\emph{Step 3: $\mu = 1$.} For $\mu = 1$ and every $P''$, the map
+\[
+(x, y) \efun (x, y P''(G(x), F(x)))
+\]
+is a definable bijection from the Milnor fiber of $H$ in $\hat A^1$ onto
+\[
+\set{x \in A^c \given p\vv(G(x)) = 1} \times \rv(t)^\sharp,
+\]
+whose volume is $D^A_q(c) \cdot 1$.
+
+(b) Let $(u, w) \in \Omega_{q, c}$ and $a \in u^\sharp$.
+
+\emph{Step 1.} For every $b \in w^\sharp$,
+\[
+\rv(P''(a, b)) = Q_{P''}(c) \, u^{i_{P''}} w^{j_{P''}} =: \lambda''(u, w).
+\]
+Indeed
+\[
+P''(a, b) = a^{i_{P''}} b^{j_{P''}} \big( Q_{P''}(b^r / a^p) + \eps'' \big), \quad \vv(\eps'') > 0,
+\]
+the residue of $b^r / a^p$ is $c$, and $Q_{P''}(c) \neq 0$.
+
+\emph{Step 2.} The map $b \efun P'(a, b)$ is a bijection from $w^\sharp$ onto the ball
+\[
+B'(u, w) = \set{z' \in \VF \given \vv(z') > m_{P'}(u, w)},
+\]
+whose graph is definable over $\C$ uniformly in $(u, w, a)$. This is the bijection of Step~5 of the proof of Theorem~\ref{thm:decomp}, for the polynomial $P'$ and its simple root $c$: the polynomial
+\[
+\Phi(y) = \frac{P'(a, b_0 y) - z'}{a^{i_{P'}} b_0^{j_{P'}}}, \quad b_0 \in w^\sharp,\ z' \in B'(u, w),
+\]
+has integral coefficients and the reduction $y^{j_{P'}} Q_{P'}(c y^r)$, which has the simple root $y = 1$.
+
+\emph{Step 3.} Let $\mdl C$ be the set of $x \in A$ with $GF \neq 0$, $\vv(U(x) - c) > 0$ and $\rv(P(G, F)(x)) = \rv(t)$. Every point of $\mdl C$ has leading terms in $\Omega_{q, c}$. For $x \in A$ with
+\[
+(\rv(G(x)), \rv(F(x))) = (u, w) \in \Omega_{q, c},
+\]
+put $z' = P'(G(x), F(x))$. By Step~1, $x \in \mdl C$ if and only if $z' \neq 0$ and
+\[
+\rv(z')^\mu \lambda''(u, w) = \rv(t).
+\]
+
+Fix one of the families $\bm U_{\nu, u, w}$ of a uniform exact presentation on $\Omega_{q, c}$, written as in Definition~\ref{defn:uniform:pair}; the parts of $\mdl C$ and of $\hat{\mdl C}$ below carried by the different families are treated separately and then added. By Step~2 and the exact presentation, the part of $\mdl C$ carried by this family is presented by the $\RV$-data
+\[
+\mdl D_\nu = \set{(u, w, \xi, \rho) \given (u, w) \in \Omega_{q, c},\ \xi \in U_{\nu, u, w},\ \rho^\mu \lambda''(u, w) = \rv(t),\ \vrv(\rho) > m_{P'}(u, w)},
+\]
+with the lifting coordinates $a \in u^\sharp$, $z' \in \rho^\sharp$ and those over $p_{\nu, u, w}(\xi)$. The designated map is finite-to-one because $w$ has at most $r$ values over $u$. Put $m = \mu m_{P'} + m_{P''}$. On $\mdl D_\nu$ we have $\mu\vrv(\rho) + m_{P''}(u, w) = 1$, so the condition $\vrv(\rho) > m_{P'}(u, w)$ is $m(u, w) < 1$; also $m > 0$, because $(i_{P'}, j_{P'}) \neq (0, 0)$.
+
+\emph{Step 4.} The same data $\mdl D_\nu$, with the lifting coordinates $a \in u^\sharp$, $b \in w^\sharp$, $y \in \rho^\sharp$ and those over $p_{\nu, u, w}(\xi)$, present the part carried by this family of the set
+\[
+\hat{\mdl C} = \set{(x, y) \in \hat A \given \rv(H(x, y)) = \rv(t),\ 0 < m(\rv(G(x)), \rv(F(x))) < 1}.
+\]
+Since $\bb E_b$ depends only on underlying sets \cite[(2.1)]{TS}, $\Vol(\mdl C) = \Vol(\hat{\mdl C})$.
+
+\emph{Step 5.} On $\hat A$ the function $m$ is a positive multiple of $\vv(G)$, so the condition $0 < m < 1$ says that $\vv(G)$ lies in a bounded open interval $(0, s_0)$. By (\ref{eq:Dmuconst}),
+\[
+\begin{aligned}
+\Vol(\hat{\mdl C}) &= \chi_b((0, s_0)) \, D^{A, \mu}_q(c; P'') \\
+ &= -D^{A, \mu}_q(c; P''). \qedhere
+\end{aligned}
+\]
+\end{proof}
+
+We next record how the substitution of Lemma~\ref{lem:subst} acts on factors. Let $R \in \C[G, F]$ be nonzero, $p/r$ an edge slope, $c \in \C^\times$, and $(a_0, b_0)$ as in Convention~\ref{conv:bezout}. The \emph{transform} $R_1 \in \C[G_1, F_1]$ is defined by the formula of Lemma~\ref{lem:subst}, with $k_0(R)$ the minimum of $j a_0 - i b_0$ over the support of $R$; then, on $A_1$,
+\[
+R(G, F) = (U/c)^{k_0(R)} R_1(G_1, F_1).
+\]
+
+\begin{lem}\label{lem:products}
+Suppose that
+\begin{conditions}
+  \item $R$, $R' \in \C[G, F]$ are nonzero,
+  \item $q = p/r$ is a slope in lowest terms and $c \in \C^\times$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item $(RR')_q = R_q R'_q$ and $Q_{RR'} = Q_R Q_{R'}$;
+  \item $k_0(RR') = k_0(R) + k_0(R')$ and $(RR')_1 = R_1 R'_1$.
+\end{assertions}
+\end{lem}
+\begin{proof}
+(a) The weight $ir + jp$ is additive, and the product of the parts of least weight of $R$ and $R'$ is nonzero, so it is the part of least weight of $RR'$.
+
+(b) The terms of $R$ with $j a_0 - i b_0 = k_0(R)$ form a nonzero polynomial, and so do those of $R'$. Their product is nonzero and consists of the terms of $RR'$ with $j a_0 - i b_0 = k_0(R) + k_0(R')$, while no term has a smaller value. This gives the first assertion.
+
+For the second, the map
+\[
+(i, j) \efun (ir + jp, j a_0 - i b_0)
+\]
+is an isomorphism of $\Z^2$, so the substitution is an injective homomorphism of rings of Laurent polynomials, and
+\[
+R R' = (U/c)^{k_0(R) + k_0(R')} R_1 R'_1. \qedhere
+\]
+\end{proof}
+
+\begin{thm}\label{thm:every}
+Suppose that
+\begin{conditions}
+  \item $(A, G, F)$ is a pair,
+  \item $P \in \C[G, F]$ is nonzero and $P(0, 0) = 0$.
+\end{conditions}
+Write
+\[
+P = P_0 \prod_l P_l^{\mu_l}, \quad P_0(0, 0) \neq 0, \quad P_{\mathrm{red}} = \prod_l P_l,
+\]
+with pairwise nonassociate irreducible polynomials $P_l$ vanishing at the origin; thus $P_{\mathrm{red}}$ is the reduced polynomial of the factors of $P$ that vanish at the origin. Let $\mathcal T_{\mathrm{red}}$ be the Newton tree of $P_{\mathrm{red}}$, which is finite by Proposition~\ref{prop:finite}. For a node $v$ of $\mathcal T_{\mathrm{red}}$, with the pair $(A_v, G_v, F_v)$, let $P_v$ and $(P_l)_v$ be the transforms of $\prod_l P_l^{\mu_l}$ and of $P_l$ along the path from the root to $v$. Then:
+\begin{assertions}
+  \item The edges of $P_v$ and of $(P_{\mathrm{red}})_v$ have the same slopes, and their edge polynomials have the same roots. For each edge $e_\kappa$ of $P_v$ and each root $c$ of $Q^v_\kappa$ that is simple for $(P_{\mathrm{red}})_v$, exactly one factor $(P_l)_v$ has the root $c$ on that edge; put $\mu^v_\kappa(c) = \mu_l$, and let $P''_{v, \kappa, c}$ be the product of the other factors $(P_{l'})_v^{\mu_{l'}}$. Let $T^v_\kappa$, $\dot \Psi^v_\kappa$ and $C^v_\kappa(c)$ be the vertex, edge and contact classes of $P_v$ and the pair of $v$. Then the following finite identity holds in $\gmv$:
+  \[
+  \begin{aligned}
+  \Sm{P(G, F)}([A]) = \sum_{v \in \mathcal T_{\mathrm{red}}} \Big( &\sum_\kappa T^v_\kappa + \sum_\kappa \dot \Psi^v_\kappa \\
+   &+ \sum_\kappa \sum_c \big( - D^{A_v, \mu^v_\kappa(c)}_{q^v_\kappa}(c; P''_{v, \kappa, c}) + K^v_\kappa(c) \big) \Big),
+  \end{aligned}
+  \]
+  where the inner sum runs over the roots $c$ that are simple for $(P_{\mathrm{red}})_v$, and
+  \[
+  K^v_\kappa(c) = C^v_\kappa(c) + D^{A_v, \mu^v_\kappa(c)}_{q^v_\kappa}(c; P''_{v, \kappa, c}).
+  \]
+  \item $K^v_\kappa(c) = 0$ unless $(q^v_\kappa, c) \in E(A_v, G_v, F_v)$. At an exceptional pair the identity retains the contact class $C^v_\kappa(c)$ itself.
+  \item Suppose moreover that
+  \begin{conditions}
+    \setcounter{enumi}{2}
+    \item $A = \mdl X$, and $G = g$, $F = f$ are regular functions on $X$ vanishing at $o$,
+    \item $P(g, f)$ does not vanish identically on any neighborhood of $o$.
+  \end{conditions}
+  Then the image of the identity (a) in $\gmv[\Ld^{-1}]$ computes the motivic Milnor fiber of $P(g, f)$ at $o$. If $P(g, f)$ vanishes identically near $o$, then both sides of (a) are $0$.
+\end{assertions}
+\end{thm}
+
+\begin{proof}
+\emph{Step 1: factors.} On $A$ the function $P_0(G, F)$ has the leading term $P_0(0, 0)$, so by \cite[Lemma~4.4]{TS} we may replace $P$ by $\prod_l P_l^{\mu_l}$.
+
+By Lemma~\ref{lem:products}, at every node the transform of a product is the product of the transforms, and initial forms and edge polynomials multiply. So $P_v$ and $(P_{\mathrm{red}})_v$ have the same edge slopes and root sets. A root $c$ is simple for $(P_{\mathrm{red}})_v$ exactly when one factor $(P_l)_v$ has $c$ as a simple root of its edge polynomial and the polynomials $Q_{(P_{l'})_v}$ of the initial forms of slope $q^v_\kappa$ of the other factors do not vanish at $c$. That factor vanishes at the origin, since otherwise its initial form would be the constant $(P_l)_v(0, 0)$, without roots.
+
+\emph{Step 2: recursion.} Apply Theorem~\ref{thm:decomp}(a) at the root. At a root $c$ that is multiple for $(P_{\mathrm{red}})_v$, let $v_1$ be the corresponding child of $v$ in $\mathcal T_{\mathrm{red}}$. Lemma~\ref{lem:subst}(b), applied to $P_v$, replaces $C^v_\kappa(c)$ by the Milnor fiber of the transform $(P_v)_1$ on the set $A_{v_1}$ of $v_1$. Here $(P_v)_1 = P_{v_1}$ is the transform of $\prod_l P_l^{\mu_l}$ along the path to $v_1$. Apply Theorem~\ref{thm:decomp}(a) there, and repeat. Since $\mathcal T_{\mathrm{red}}$ is finite, the process stops, and every contact class that remains is at a root simple for $(P_{\mathrm{red}})_v$. Writing
+\[
+C^v_\kappa(c) = -D^{A_v, \mu^v_\kappa(c)}_{q^v_\kappa}(c; P''_{v, \kappa, c}) + K^v_\kappa(c)
+\]
+gives (a).
+
+\emph{Step 3: (b).} At a root simple for $(P_{\mathrm{red}})_v$, Theorem~\ref{thm:mult}(b) applies with $P' = (P_l)_v$, $\mu = \mu_l$ and $P'' = P''_{v, \kappa, c}$ whenever the pair of $v$ admits a uniform exact presentation on $\Omega_{q^v_\kappa, c}$, in particular for $(q^v_\kappa, c) \notin E(A_v, G_v, F_v)$ by Lemma~\ref{lem:exc}. Then $K^v_\kappa(c) = 0$.
+
+\emph{Step 4: (c).} Under (iii) and (iv) the regular function $P(g, f)$ vanishes at $o$ and is not identically zero near $o$. So the image of $\Sm{P(g, f)}$ in $\gmv[\Ld^{-1}]$ is its motivic Milnor fiber by \cite[Theorem~8.11 and Remark~8.14]{FoY}, as in \cite[\S~2.3]{TS}. If $P(g, f)$ vanishes identically near $o$, its Milnor fiber in the tube is empty \cite[remark after Theorem~8.1]{TS}.
+\end{proof}
+
+Suppose now that $P$ has no multiple factor. Then all the multiplicities $\mu_l$ are $1$, so that
+\[
+P = P_0 P_{\mathrm{red}},
+\]
+and the polynomial $P_v$ of Theorem~\ref{thm:every} is the transform $(P_{\mathrm{red}})_v$. Write $\tilde P_v$ for the transform of $P$ itself, the polynomial of the node $v$ in $\mathcal T(P)$.
+
+The trees $\mathcal T(P)$ and $\mathcal T_{\mathrm{red}}$ differ in general, since $\tilde P_v$ and $(P_{\mathrm{red}})_v$ differ by the transform $(P_0)_v$ of $P_0$. For instance, $P = G(1 + F)$ has $P_0 = 1 + F$ and $P_{\mathrm{red}} = G$. Both trees consist of the root alone, with the polynomials $G(1 + F)$ and $G$.
+
+The two trees are nevertheless interchangeable in the identities, for the reasons given after the following list:
+\begin{assertions}
+  \item they have the same shape, and corresponding nodes have the same pair $(A_v, G_v, F_v)$;
+  \item at corresponding nodes, the edges of $\tilde P_v$ and of $(P_{\mathrm{red}})_v$ have the same slopes, and their edge polynomials have the same roots, with the same multiplicities;
+  \item corresponding nodes have the same terms $T^v_\kappa$, $\dot \Psi^v_\kappa$, $\ddot \Psi^v_\kappa$, $C^v_\kappa(c)$ and $K^v_\kappa(c)$;
+  \item the identity of Theorem~\ref{thm:every}(a) is that of Theorem~\ref{thm:tree}(b), term by term.
+\end{assertions}
+\begin{itemize}
+  \item A transform keeps a nonzero constant term: if $R(0, 0) \neq 0$, then $R_1(0, 0) = R(0, 0)$. In the formula of Lemma~\ref{lem:subst}, the constant term of $R$ gives
+  \[
+  c^{k_0} R(0, 0) \, (c + G_1)^{-k_0}, \quad k_0 \leq 0,
+  \]
+  and every other term of $R$ gives a multiple of $F_1$. So $(P_0)_v(0, 0) = P_0(0, 0) \neq 0$ along every path, and every initial form of $(P_0)_v$ is the constant $P_0(0, 0)$.
+  \item By Lemma~\ref{lem:products}, $\tilde P_v = (P_0)_v (P_{\mathrm{red}})_v$, and the initial forms of $\tilde P_v$ are those of $(P_{\mathrm{red}})_v$ times $P_0(0, 0)$. So $\tilde P_v$ and $(P_{\mathrm{red}})_v$ have the same Newton polygon, and their edge polynomials differ by the factor $P_0(0, 0)$. This gives (b) at a node. The pair of a child depends only on the pair of its parent, the slope and the root (Lemma~\ref{lem:subst} and Convention~\ref{conv:bezout}). By induction along the paths from the root, this gives (a).
+  \item At a node $v$, the vertex terms depend only on the pair and the Newton polygon, and the terms $\ddot \Psi^v_\kappa$ only on the pair, the Newton polygon and the roots of the edge polynomials. The functions of a pair have positive or infinite values, so on $A_v$ the function $(P_0)_v(G_v, F_v)$ has the leading term $P_0(0, 0)$. As in Step~1 of the proof, \cite[Lemma~4.4]{TS} then shows that $\tilde P_v$ and $(P_{\mathrm{red}})_v$ have the same terms $\dot \Psi^v_\kappa$ and the same contact classes $C^v_\kappa(c)$.
+  \item By (b), the roots that are simple for $(P_{\mathrm{red}})_v$ are the simple roots of the edge polynomials of $\tilde P_v$, the roots over which both identities sum. At such a root $\mu^v_\kappa(c) = 1$, and Theorem~\ref{thm:mult}(a) gives
+  \[
+  D^{A_v, 1}_{q^v_\kappa}(c; P''_{v, \kappa, c}) = D^{A_v}_{q^v_\kappa}(c).
+  \]
+  So the contact terms $K^v_\kappa(c)$ of the two theorems agree, which completes (c), and (d) follows.
+\end{itemize}
+
+\begin{rem}\label{rem:limits}
+The identity of Theorem~\ref{thm:every} uses no resolution, but it is explicit only up to two kinds of data.
+\begin{itemize}
+  \item At a node $v$ other than the root, the set of walls $W_{\mathrm{sl}}(A_v, G_v, F_v)$ and the exceptional set $E(A_v, G_v, F_v)$ are finite. They depend on the functions $G_v$, $F_v$, which involve higher jets of $(g, f)$ along the branches of $P(G, F) = 0$. Section~\ref{sec:resolution} bounds them at the root only, and only when a log resolution of $gf$ is given.
+  \item At an exceptional pair the contact class $C^v_\kappa(c)$ is not reduced further, as in \cite[Theorem~8.1]{TS}. Example~\ref{exam:vanishing} shows that such a class can be nonzero.
+\end{itemize}
+\end{rem}
+
+\section{A log resolution of $gf$}\label{sec:resolution}
+
+Nothing above uses a resolution. In this section we show that a log resolution of $gf$, if one is given, bounds the walls and the exceptional slopes of the pair $(g, f)$ at the root, and we compute the equivariant Euler characteristic of the decomposition of Theorem~\ref{thm:decomp} when the edge slopes avoid these bounds.
+
+\subsection{Walls and exceptional slopes}
+Throughout this section, $g$ and $f$ are regular functions on $X$ that vanish at $o$ and do not vanish identically near $o$, and $n = \dim X$. A \emph{log resolution} of $gf$ is a morphism $\pi : Y \fun X$ such that:
+\begin{conditions}
+  \item $Y$ is smooth and $\pi$ is proper,
+  \item $\pi$ is an isomorphism over the complement of the zero locus of $gf$,
+  \item the zero locus of $(gf) \circ \pi$ is a simple normal crossings divisor $\bigcup_{i \in \mdl J} E_i$ with smooth irreducible components.
+\end{conditions}
+Let $M_i$ and $N_i$ be the orders of $g \circ \pi$ and $f \circ \pi$ along $E_i$, and put $\sigma_i = N_i / M_i \in [0, \infty]$. For $I \sub \mdl J$ let
+\[
+E^\circ_I = \bigcap_{i \in I} E_i \mi \bigcup_{j \notin I} E_j,
+\]
+and let $E_I$ be the locally closed set $E^\circ_I \cap \pi^{-1}(o)$ with its reduced structure. Put
+\[
+S(\pi) = \set{\sigma_i \given E_i \cap \pi^{-1}(o) \neq \0,\ 0 < \sigma_i < \infty}.
+\]
+Since $g$ and $f$ vanish at $o$, both $g \circ \pi$ and $f \circ \pi$ vanish on $\pi^{-1}(o)$. So if $E_{\{i\}} \neq \0$, then $M_i, N_i > 0$ and $\sigma_i \in S(\pi)$.
+
+\begin{prop}\label{prop:resolution}
+Suppose that
+\begin{conditions}
+  \item $g$, $f$ are regular functions on $X$ that vanish at $o$ and do not vanish identically near $o$,
+  \item $\pi$ is a log resolution of $gf$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item the slice functions $\mdl A^{(i, j)}$ of the pair $(\mdl X, g, f)$ are constant on the rational points of each open interval between consecutive points of $\{0\} \cup S(\pi) \cup \{\infty\}$;
+  \item for every $q \in \Q^+ \mi S(\pi)$, the pair $(g, f)$ admits a uniform exact presentation on $\Omega_q$, hence on $\Omega_{q, c}$ for every $c \in \C^\times$.
+\end{assertions}
+\end{prop}
+
+\begin{proof}
+\emph{Step 1: charts on strata.} We partition each $E_I$ into finitely many smooth affine locally closed pieces $S$, defined over $\C$, each with the following data:
+\begin{itemize}
+  \item an affine open set $W \sub Y$ containing $S$ that meets only the components $E_i$, $i \in I$;
+  \item regular functions $y_i$, $i \in I$, and $z_1, \ldots, z_{n - \abs{I}}$ on $W$ such that $E_i \cap W = \{y_i = 0\}$ and $(y_I, z) : W \fun \A^n$ is \'etale;
+  \item an integer $s = \dim S$ such that $z_{s + 1}, \ldots, z_{n - \abs{I}}$ vanish on $S$, and $(z_1, \ldots, z_s)$ restricts to a quasi-finite map on $S$ whose coordinates do not vanish on $S$;
+  \item units $u_g$, $u_f$ on $W$ with
+  \[
+  g \circ \pi = u_g \prod_{i \in I} y_i^{M_i}, \quad f \circ \pi = u_f \prod_{i \in I} y_i^{N_i}.
+  \]
+\end{itemize}
+Let $\xi_0$ be a smooth point of a top-dimensional irreducible component of $E_I$, of dimension $s$. Near $\xi_0$, normal crossings give local equations $y_i$, $i \in I$, of the components through $\xi_0$, with independent differentials, and the two factorizations with units. Choose regular functions $z_1, \ldots, z_s$ near $\xi_0$ whose differentials along $E_I$ at $\xi_0$ are independent, translated by complex constants so that $z_l(\xi_0) \neq 0$. Complete them by local equations $z_{s + 1}, \ldots, z_{n - \abs{I}}$ of $E_I$ in $\bigcap_{i \in I} E_i$ near $\xi_0$. By the Jacobian criterion, $(y_I, z)$ is \'etale at $\xi_0$.
+
+Now shrink: take an affine open $W \ni \xi_0$ on which $(y_I, z)$ is \'etale, the units are units and only the $E_i$, $i \in I$, meet $W$, and a smooth affine open piece $S \ni \xi_0$ of $E_I \cap W$ on which $z_1 \cdots z_s$ does not vanish and $(z_1, \ldots, z_s)$ is \'etale, hence quasi-finite. The complement of the pieces obtained in this way has smaller dimension, and Noetherian induction gives the finite partition.
+
+\emph{Step 2: the presentation.} For a piece $S$ put
+\[
+U_S = S(\K) \times (\Gamma_{>0}^I)^\sharp, \quad p_S(\xi, \eta) = (\eta, z_1(\xi), \ldots, z_s(\xi), 1, \ldots, 1) \in (\RV^\times)^n.
+\]
+Encode $S(\K)$ by the residue coordinates of an affine embedding, with a finite partition according to the vanishing coordinates as in \cite[Lemma~3.3]{TS}. Then $\bm U_S = (U_S, p_S)$ is an object of $\RV[n]$: the designated map is finite-to-one because $(z_1, \ldots, z_s)$ is quasi-finite on $S$.
+
+Let $x \in \mdl X$ with $gf(x) \neq 0$. Since $\pi$ is an isomorphism over $gf \neq 0$, there is a unique point of $Y(\VF)$ over $x$, and since $\pi$ is proper and $x \in X(\OO)$, it is a point $y \in Y(\OO)$ by the valuative criterion of properness. Its reduction $\xi$ lies in $\pi^{-1}(o)$, and $(gf)(\pi(\xi)) = 0$, so $\xi$ lies in a unique piece $S$, and $y \in W(\OO)$. Since $gf(x) \neq 0$, the coordinates $y_i(y)$, $i \in I$, are nonzero elements of $\MM$; put $\eta_i = \rv(y_i(y))$. Then $\rv(z_l(y)) = z_l(\xi)$ for $l \leq s$, and $1 + z_l(y) \in \rv^{-1}(1)$ for $l > s$. We send $x$ to the point of $\bb L \bm U_S$ with the $\RV$-datum $(\xi, \eta)$ and the following lifting coordinates: $y_I(y)$; $z_l(y)$ for $l \leq s$; and $1 + z_l(y)$ for $l > s$.
+
+Conversely, let $(\xi, \eta) \in U_S$ and lifting coordinates over $p_S(\xi, \eta)$ be given. The \'etale map $(y_I, z)$ and Hensel's lemma give exactly one point $y \in W(\OO)$ with reduction $\xi$ and these coordinates, as for the tube in \cite[\S~2.1]{TS} and \cite[\S~8.2]{FoY}: in a local presentation of the \'etale map, the remaining coordinates satisfy polynomial equations with an invertible Jacobian minor at the residue point. The point $x = \pi(y)$ reduces to $o$, and $gf(x) \neq 0$ by the factorizations of Step~1. All graphs are defined by algebraic equations, reductions and leading terms over $\C$. So we obtain a bijection definable over $\C$,
+\[
+\mdl X \cap \{gf \neq 0\} \fun \biguplus_S \bb L \bm U_S,
+\]
+on which
+\[
+(\rv(g), \rv(f)) = \big( u_g(\xi) \eta^{M_I}, u_f(\xi) \eta^{N_I} \big), \quad \eta^{M_I} = \prod_{i \in I} \eta_i^{M_i}, \quad \eta^{N_I} = \prod_{i \in I} \eta_i^{N_i}.
+\]
+
+\emph{Step 3: (a).} The pieces $S(\K) \times (\Gamma^I_{>0})^\sharp$ with the monomial leading terms of Step~2 are pieces as in the proof of \cite[Proposition~5.1]{TS}, with the simplicial cone $\Gamma^I_{>0}$ and the columns $(M_i, N_i)$, $i \in I$, none of which is $(0, 0)$. The proof of Lemma~\ref{lem:walls}(a) applies to this presentation, and its column slopes are the $\sigma_i$ with $E_i \cap \pi^{-1}(o) \neq \0$. The slopes $0$ and $\infty$ are not in $\Q^+$, so the walls lie in $S(\pi)$.
+
+\emph{Step 4: the exact fibers.} Let $q = p/r \in \Q^+ \mi S(\pi)$ in lowest terms, and $(u, w) \in \Omega_q$. For a piece $S$ put
+\[
+U_{S, u, w} = \set{(\xi, \eta) \in U_S \given u_g(\xi) \eta^{M_I} = u,\ u_f(\xi) \eta^{N_I} = w}.
+\]
+If it is nonempty, then $\kappa = \vrv(\eta) \in \Gamma^I_{>0}$ satisfies
+\[
+\sum_{l \in I} (r N_l - p M_l) \kappa_l = 0.
+\]
+No coefficient vanishes, because $\sigma_l \neq q$ for the components meeting $\pi^{-1}(o)$, including those with $\sigma_l \in \{0, \infty\}$. If the coefficients $r N_l - p M_l$, $l \in I$, all have the same sign, then $U_{S, u, w} = \0$ for every $(u, w) \in \Omega_q$, and the piece $S$ is omitted. Otherwise we fix, once for all $(u, w)$, indices $i, j \in I$ with $\sigma_i < q < \sigma_j$. Then
+\[
+\Delta = M_i N_j - M_j N_i > 0.
+\]
+
+Put $J = I \mi \{i, j\}$ and
+\[
+p_{S, u, w}(\xi, \eta) = (\eta_J, z_1(\xi), \ldots, z_s(\xi), 1, \ldots, 1) \in (\RV^\times)^{n - 2}.
+\]
+This map is finite-to-one. Indeed, $\xi$ has finitely many values over $(z_1(\xi), \ldots, z_s(\xi))$. Once $\xi$ and $\eta_J$ are fixed, the two equations determine $\eta_i^\Delta$ and $\eta_j^\Delta$ by the adjugate matrix, and an element of $\RV$ has finitely many $\Delta$th roots, because $\Gamma$ is torsion-free and $\K$ is a field. So $(U_{S, u, w}, p_{S, u, w})$ is an object of $\RV[n - 2]$, definable over $\C$ uniformly in $(u, w)$.
+
+\emph{Step 5: (b).} Let $a \in u^\sharp$ and $b \in w^\sharp$. Send $x \in \mdl X$ with $g(x) = a$, $f(x) = b$ to its datum $(\xi, \eta)$ and the lifting coordinates of Step~2 other than $y_i(y)$, $y_j(y)$. We show that this map is a bijection onto
+\[
+\biguplus_S \bb L(U_{S, u, w}, p_{S, u, w})
+\]
+by constructing the inverse.
+
+Fix $(\xi, \eta) \in U_{S, u, w}$ and lifting coordinates $y'_J$, $z'$ over $p_{S, u, w}(\xi, \eta)$. Choose $d_i \in \eta_i^\sharp$, $d_j \in \eta_j^\sharp$, put $d_l = y'_l$ for $l \in J$, and seek the missing coordinates as $y_i = d_i V$, $y_j = d_j V'$ with $V, V' \in 1 + \MM$. With
+\[
+B_g = a / d^{M_I}, \quad B_f = b / d^{N_I},
+\]
+which are units with residues $u_g(\xi)$ and $u_f(\xi)$, the conditions $g(\pi(y)) = a$ and $f(\pi(y)) = b$ become
+\[
+\begin{aligned}
+u_g(y) \, V^{M_i} V'^{M_j} &= B_g, \\
+u_f(y) \, V^{N_i} V'^{N_j} &= B_f.
+\end{aligned}
+\]
+
+Add these two equations to the polynomial equations of a local presentation of the \'etale map, with the prescribed coordinates substituted. Modulo $\MM$, the derivatives of the equations of the presentation in $V$ and $V'$ vanish, because they carry the factors $d_i, d_j \in \MM$; so do the derivatives of the units $u_g$, $u_f$ in $V$ and $V'$. At the residue solution, with $V = V' = 1$, the Jacobian matrix is therefore block triangular. One block is the invertible minor of the \'etale presentation, and the other is
+\[
+\begin{pmatrix}
+u_g(\xi) M_i & u_g(\xi) M_j \\
+u_f(\xi) N_i & u_f(\xi) N_j
+\end{pmatrix},
+\]
+of determinant $u_g(\xi) u_f(\xi) \Delta \neq 0$. By the multivariate Hensel lemma there is exactly one solution with residue $(\xi, 1, 1)$. Hence there is exactly one point $y$ with the prescribed data, the prescribed leading terms of $y_i$, $y_j$, and $g(\pi(y)) = a$, $f(\pi(y)) = b$. Its graph is defined by these conditions, independently of $d_i$ and $d_j$.
+
+Thus the bijections
+\[
+\set{x \in \mdl X \given g(x) = a,\ f(x) = b} \fun \biguplus_S \bb L(U_{S, u, w}, p_{S, u, w})
+\]
+are definable over $\C$ uniformly in $(a, b)$, while the objects depend only on $(u, w)$. This is a uniform exact presentation on $\Omega_q$, which contains every $\Omega_{q, c}$.
+\end{proof}
+
+\begin{cor}\label{cor:threshold}
+Suppose that
+\begin{conditions}
+  \item $g$, $f$ are regular functions on $X$ that vanish at $o$ and do not vanish identically near $o$,
+  \item $\pi$ is a log resolution of $gf$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item the jumps $J_g(w)$, $J_f(w)$ of \cite[(5.5)]{TS} vanish for $w \notin S(\pi)$, and $C_q(c; m) + D_q(c) = 0$ for all $c \in \C^\times$, $m \in \Z^+$ and $q \notin S(\pi)$;
+  \item if $N/M > \max(\{0\} \cup S(\pi))$, then all three corrections in \cite[Theorem~8.1(a)]{TS} vanish, and \cite[(8.1)]{TS} is the formula of \cite[Theorem~5.37]{FY} for $g^N + f^M$, read as in \cite[\S~10]{TS};
+  \item in Theorem~\ref{thm:decomp} for the pair $(\mdl X, g, f)$, $K_\kappa = 0$ for every edge with $q_\kappa \notin S(\pi)$ whose edge polynomial has only simple roots.
+\end{assertions}
+\end{cor}
+\begin{proof}
+(a) follows from Proposition~\ref{prop:resolution} and \cite[Theorem~7.6]{TS}.
+
+(b) The corrections are the jumps at $w > q$ and $w \geq q$ and the contact term $K_q(d)$, with $q = N/M$, and they vanish by (a). The identification with \cite[Theorem~5.37]{FY} is \cite[Proposition~10.1 and Theorem~10.3]{TS}, whose only input on $q$ is a uniform exact presentation on $\Omega_q$, given here by Proposition~\ref{prop:resolution}(b).
+
+(c) follows from Proposition~\ref{prop:resolution}(b) and Theorem~\ref{thm:decomp}(d).
+\end{proof}
+
+Corollary~\ref{cor:threshold}(b) bounds the threshold of the hypothesis ``sufficiently large'' of \cite[Hypothesis~5.35]{FY} in terms of a log resolution: by the largest finite positive ratio $N_i / M_i$ over $o$. A finer, unproved, statement about the exceptional pairs on a resolution is \cite[Remark~11.4]{TS}.
+
+\subsection{Euler characteristics}
+Let $\mathbf B$ be the free abelian group on the symbols $[C_d]$, $d \geq 1$, where $[C_d]$ stands for the class of $\mu_d$ with the action of $\hat \mu$ by multiplication. For a variety $Y$ with a good $\hat \mu$-action that factors through $\mu_n$, let $Y_{(d)}$ be the locally closed set of points whose orbit has $d$ elements, and put
+\[
+\mathrm{Eu}([Y]) = \sum_{d \mid n} \chi_c\big( Y_{(d)} / \mu_n \big) \, [C_d] \in \mathbf B,
+\]
+where $\chi_c$ is the Euler characteristic with compact supports.
+
+\begin{lem}\label{lem:Eu}
+\begin{assertions}
+  \item $\mathrm{Eu}$ induces an additive map $\gmv \fun \mathbf B$, and $\mathrm{Eu}(\Ld x) = \mathrm{Eu}(x)$; so it extends to $\gmv[\Ld^{-1}]$.
+  \item $\mathrm{Eu}(x [\G_m]) = 0$ for every class $x$, and $\mathrm{Eu}(P_m) = [C_m]$.
+  \item $\mathrm{Eu} \circ R_m = V_m \circ \mathrm{Eu}$, where $V_m([C_d]) = [C_{md}]$.
+  \item For the classes $X_{h, e}$ of \cite[Corollary~4.3]{TS},
+  \[
+  \mathrm{Eu}([X_{h, e}]) = \chi_c(Z(\C)) \, [C_e].
+  \]
+  \item The additive map $\mathbf B \fun \Z$ with $[C_d] \efun d$ sends $\mathrm{Eu}([Y])$ to $\chi_c(Y)$.
+\end{assertions}
+\end{lem}
+\begin{proof}
+(a) The map is additive on decompositions into invariant locally closed pieces and invariant under equivariant isomorphisms, and it does not depend on $n$. Let $V$ be a variety with a good action, and consider a linear action of $\mu_n$ on $\A^r$. The points of $V \times \A^r$ outside $V \times \{0\}$ come in orbits of the scalar action of $\G_m$ on $\A^r$, which commutes with $\mu_n$, preserves the sizes of orbits and acts freely; so they contribute $0$, and
+\[
+\mathrm{Eu}([V \times \A^r]) = \mathrm{Eu}([V])
+\]
+for every such action. This gives the compatibility with the relations for linear actions, and $\mathrm{Eu}(\Ld x) = \mathrm{Eu}(x)$.
+
+(b) The factor $\G_m$, with the trivial action, makes each $Y_{(d)} / \mu_n$ a product with $\G_m$. The class $P_m$ is a single free orbit of size $m$.
+
+(c) The orbit of a point $[\eta, y]$ of $R_m(Y) = \mu_{mn} \times^{\mu_n} Y$ has $m$ times as many elements as that of $y$, and
+\[
+R_m(Y)_{(md)} / \mu_{mn} \cong Y_{(d)} / \mu_n.
+\]
+
+(d) The action of $\mu_e$ on $X_{h, e}$ is free, with quotient $Z(\C)$.
+
+(e) The quotient map $Y_{(d)} \fun Y_{(d)}/\mu_n$ has fibers of $d$ points.
+\end{proof}
+
+For a regular function $h$ on $X$ that vanishes at $o$ we put $\mathrm{Mon}(h) = \mathrm{Eu}(\Sm{h})$; it is $0$ if $h$ vanishes identically near $o$. If $h$ is not identically zero near $o$, then by Lemma~\ref{lem:Eu}(a) $\mathrm{Mon}(h)$ is the image under $\mathrm{Eu}$ of the motivic Milnor fiber of Denef and Loeser. If moreover $h$ has a log resolution with orders $N_i(h)$, the formula of Denef and Loeser for the motivic Milnor fiber on a log resolution \cite{DL:arcs} gives
+\begin{equation}\label{eq:acampo}
+\mathrm{Mon}(h) = \sum_{i \,:\, N_i(h) > 0} \chi_c\big( E^\circ_i(h) \cap \pi^{-1}(o) \big) \, [C_{N_i(h)}],
+\end{equation}
+with the strata $E^\circ_i(h)$ of the divisor of $h \circ \pi$. Indeed, the terms of the strata of codimension at least two carry a factor $\Ld - 1$, and the unramified covers of the strata of codimension one are free $\mu_{N_i(h)}$-covers. By Lemma~\ref{lem:Eu}(e), (\ref{eq:acampo}) gives A'Campo's formula for the Euler characteristic of the Milnor fiber.
+
+\begin{prop}\label{prop:euler}
+Suppose that
+\begin{conditions}
+  \item $g$, $f$ and $\pi$ are as in Proposition~\ref{prop:resolution},
+  \item $P$ is as in Section~\ref{sec:newton},
+  \item no edge slope $q_\kappa$ of $P$ lies in $S(\pi)$,
+  \item every edge polynomial $Q_\kappa$ has only simple roots.
+\end{conditions}
+For an edge $e_\kappa$ and components $E_l$, $E_{l'}$ with $\sigma_l < q_\kappa < \sigma_{l'}$, put $D_{l l'} = M_l N_{l'} - M_{l'} N_l$, let $\kappa_{l l' \kappa} \in \Q^2_{>0}$ be the solution of
+\[
+M_l \kappa_l + M_{l'} \kappa_{l'} = \frac{r_\kappa}{m_\kappa}, \quad N_l \kappa_l + N_{l'} \kappa_{l'} = \frac{p_\kappa}{m_\kappa},
+\]
+and let $e_{l l' \kappa}$ be the order of $\kappa_{l l' \kappa}$ in $\Q^2 / \Z^2$. Then, for the pair $(\mdl X, g, f)$:
+\begin{assertions}
+  \item $K_\kappa = 0$ for every edge, and $P(g, f)$ does not vanish identically near $o$;
+  \item for every $(i, j) \neq (0, 0)$ and $w \in \Q^+$,
+  \[
+  \mathrm{Eu}\big( \mdl A^{(i, j)}(w) \big) = \sum_{l \,:\, \sigma_l = w} \chi_c(E_{\{l\}}) \, [C_{i M_l + j N_l}];
+  \]
+  \item the vertex terms have the images
+  \[
+  \begin{aligned}
+  \mathrm{Eu}(T_0) &= \mathrm{Mon}(g^{i_0}) - \sum_{l \,:\, \sigma_l < q_1} \chi_c(E_{\{l\}}) \, [C_{i_0 M_l}] && \text{if } j_0 = 0, \\
+  \mathrm{Eu}(T_{h_P}) &= \mathrm{Mon}(f^{j_{h_P}}) - \sum_{l \,:\, \sigma_l > q_{h_P}} \chi_c(E_{\{l\}}) \, [C_{j_{h_P} N_l}] && \text{if } i_{h_P} = 0, \\
+  \mathrm{Eu}(T_\kappa) &= \sum_{l \,:\, q_{\kappa + 1} < \sigma_l < q_\kappa} \chi_c(E_{\{l\}}) \, [C_{i_\kappa M_l + j_\kappa N_l}] && \text{if } i_\kappa, j_\kappa > 0,
+  \end{aligned}
+  \]
+  where the sums over $l$ omit the components with $E_{\{l\}} = \0$, and $q_0 = \infty$, $q_{h_P + 1} = 0$ as in Section~\ref{sec:newton};
+  \item the edge terms have the images $\mathrm{Eu}(\ddot \Psi_\kappa) = 0$ and
+  \[
+  \mathrm{Eu}(\dot \Psi_\kappa) = - \sum_{\sigma_l < q_\kappa < \sigma_{l'}} \frac{D_{l l'} \, d_\kappa m_\kappa}{e_{l l' \kappa}} \, \chi_c(E_{\{l, l'\}}) \, [C_{e_{l l' \kappa}}];
+  \]
+  \item consequently
+  \[
+  \mathrm{Mon}(P(g, f)) = \sum_{\kappa = 0}^{h_P} \mathrm{Eu}(T_\kappa) + \sum_{\kappa = 1}^{h_P} \mathrm{Eu}(\dot \Psi_\kappa).
+  \]
+\end{assertions}
+\end{prop}
+
+\begin{proof}
+(a) The first assertion is Corollary~\ref{cor:threshold}(c).
+
+For the second, $\pi$ is surjective, being proper and an isomorphism over a dense open set, so $\pi^{-1}(o)$ meets some stratum $E_I$. Consider the presentation of Step~2 of the proof of Proposition~\ref{prop:resolution} over a piece $S \sub E_I$. The pairs of values $(\vv(g), \vv(f))$ on it are $(M_I \cdot \kappa, N_I \cdot \kappa)$, $\kappa \in \Gamma^I_{>0}$.
+\begin{itemize}
+  \item If the columns $(M_l, N_l)$, $l \in I$, are proportional, their common slope lies in $S(\pi)$, because both $g \circ \pi$ and $f \circ \pi$ vanish on $E_I$; by (iii) it is no edge slope.
+  \item Otherwise the slopes on the piece fill an open interval, which contains a rational slope that is no edge slope.
+\end{itemize}
+In both cases some $x \in \mdl X$ with $gf(x) \neq 0$ lies in a region $\mdl R_\kappa$, where, by (\ref{eq:vertexrv}),
+\[
+\rv(P(g, f)(x)) = c_\kappa \rv(g^{i_\kappa} f^{j_\kappa}(x)) \neq 0.
+\] A regular function that vanishes on a Zariski neighborhood of $o$ vanishes on the tube, so $P(g, f)$ does not vanish identically near $o$.
+
+(b) Use the presentation of Step~2 of the proof of Proposition~\ref{prop:resolution}. On a piece over $S \sub E_I$ the monomial $g^i f^j$ has the leading term $u_g^i u_f^j(\xi) \, \eta^{i M_I + j N_I}$. By \cite[Corollary~4.3]{TS}, the part of the piece in the slice of slope $w$ contributes $\chi_b$ of the cell
+\[
+\set{\kappa \in \Gamma^I_{>0} \given (i M_I + j N_I) \cdot \kappa = 1,\ N_I \cdot \kappa = w \, M_I \cdot \kappa}
+\]
+times $[X_{u_g^i u_f^j, e}] [\G_m]^{\abs{I} - 1}$, with $e$ the gcd of the entries of $i M_I + j N_I$. By Lemma~\ref{lem:Eu}(b) the pieces with $\abs{I} \geq 2$ have image $0$. For $I = \{l\}$ the cell is a point if $\sigma_l = w$ and is empty otherwise, and $e = i M_l + j N_l$. Lemma~\ref{lem:Eu}(d) and additivity over the pieces $S \sub E_{\{l\}}$ give (b).
+
+(c) For $i_\kappa, j_\kappa > 0$, apply $\mathrm{Eu}$ to Theorem~\ref{thm:decomp}(c). By (b), the values on the chambers have image $0$, and the values at the walls in $(q_{\kappa + 1}, q_\kappa)$ give the stated sum.
+
+Suppose that $j_0 = 0$ and $h_P \geq 1$. By \cite[Lemma~6.1]{TS}, with no condition on values,
+\[
+\Sm{g^{i_0}}([Z_f]) = R_{i_0} \Sm{g}([Z_f]), \quad \Sm{g^{i_0}} = R_{i_0} \Sm{g},
+\]
+and by the attaching identity \cite[Proposition~6.2(b)]{TS}
+\[
+\Sm{g}([Z_f]) = \Sm{g} - \sum_w J_g(w).
+\]
+By (b),
+\[
+\mathrm{Eu}(J_g(w)) = \sum_{\sigma_l = w} \chi_c(E_{\{l\}}) [C_{M_l}].
+\]
+So, by Theorem~\ref{thm:decomp}(c) and Lemma~\ref{lem:Eu}(c),
+\[
+\begin{aligned}
+\mathrm{Eu}(T_0) &= V_{i_0}\Big( \mathrm{Mon}(g) - \sum_{w \leq q_1} \mathrm{Eu}(J_g(w)) \Big) \\
+ &= \mathrm{Mon}(g^{i_0}) - \sum_{\sigma_l < q_1} \chi_c(E_{\{l\}}) [C_{i_0 M_l}],
+\end{aligned}
+\]
+using $q_1 \notin S(\pi)$. The case $i_{h_P} = 0$ and $h_P \geq 1$ is the same computation with the jumps $J_f(w) = A_f(w) - A_f(w^+)$ at $w \geq q_{h_P}$.
+
+If $h_P = 0$ and $V_0$ lies on an axis, then $T_0$ is $\Sm{g^{i_0}}$ or $\Sm{f^{j_0}}$ by Theorem~\ref{thm:decomp}(c). Its image is $\mathrm{Mon}(g^{i_0})$ or $\mathrm{Mon}(f^{j_0})$, and the sum over $l$ in (c) is empty, since $q_1 = 0$, respectively $q_0 = \infty$, while $0 < \sigma_l < \infty$ whenever $E_{\{l\}} \neq \0$.
+
+(d) By Lemma~\ref{lem:radial}(c), $D_{q_\kappa}(c)$ is a sum of classes $\pm [Z_\nu(\C)] [\G_m]^{k_\nu}$ with $k_\nu \geq 1$, so $\mathrm{Eu}(\ddot \Psi_\kappa) = 0$ by Theorem~\ref{thm:decomp}(b) and Lemma~\ref{lem:Eu}(b).
+
+On $\Sigma_\kappa$ the values of $g$ and $f$ are $r_\kappa / m_\kappa$ and $p_\kappa / m_\kappa$. In the presentation of Step~2 of the proof of Proposition~\ref{prop:resolution}, the part of a piece over $S \sub E_I$ in $\Sigma_\kappa$ lies over the cell
+\[
+\set{\kappa \in \Gamma^I_{>0} \given M_I \cdot \kappa = r_\kappa / m_\kappa,\ N_I \cdot \kappa = p_\kappa / m_\kappa}.
+\]
+It is nonempty only if $I$ contains indices $l$, $l'$ with $\sigma_l < q_\kappa < \sigma_{l'}$, and then it is bounded, relatively open and of dimension $\abs{I} - 2$. By \cite[Lemma~4.2]{TS}, applied with the two functions $\rv(g)$, $\rv(f)$, whose values are constant on the cell, the contribution to $\dot \Psi_\kappa$ has a factor $[\G_m]^{\abs{I} - 2}$. So only $I = \{l, l'\}$ contributes to $\mathrm{Eu}(\dot \Psi_\kappa)$, and then the cell is the point $\kappa_{l l' \kappa}$.
+
+Let $n'$ be a positive integer with $n' \kappa_{l l' \kappa} \in \Z^2$, and write
+\[
+\eta = \big( a_l \, r_{n'}^{n'\kappa_l},\ a_{l'} \, r_{n'}^{n'\kappa_{l'}} \big).
+\]
+By \cite[Lemma~4.2(b)]{TS}, the contribution is the class of
+\[
+\set{(\xi, a) \in S(\C) \times (\C^\times)^2 \given P_{e_\kappa}\big( u_g(\xi) a^{M_I}, u_f(\xi) a^{N_I} \big) = 1},
+\]
+where $\zeta \in \mu_{n'}$ acts by
+\[
+\zeta \cdot a = (\zeta^{n'\kappa_l} a_l, \zeta^{n'\kappa_{l'}} a_{l'}),
+\]
+and
+\[
+P_{e_\kappa}(G, F) = G^{i_{\kappa - 1}} F^{j_{\kappa - 1}} Q_\kappa(F^{r_\kappa} / G^{p_\kappa})
+\]
+is the edge part of $P$. Indeed, on $\Sigma_\kappa$, where $Q_\kappa(\res U_\kappa) \neq 0$, the Milnor fiber condition is
+\[
+P_{e_\kappa}(\rv(g), \rv(f)) = \rv(t),
+\]
+and the equation $P_{e_\kappa} = 1$ excludes the roots of $Q_\kappa$. This action factors through a free action of $\mu_{e_{l l' \kappa}}$.
+
+For fixed $\xi$, the map
+\[
+a \efun \big( u_g(\xi) a^{M_I}, u_f(\xi) a^{N_I} \big)
+\]
+is a translate of an isogeny of $\G_m^2$ of degree $D_{l l'}$. The curve
+\[
+\Gamma_\kappa = \set{(G, F) \in (\C^\times)^2 \given P_{e_\kappa}(G, F) = 1}
+\]
+is an unramified cover of degree $m_\kappa$ of $\C^\times$ minus the $d_\kappa$ roots of $Q_\kappa$, by $(G, F) \efun F^{r_\kappa} / G^{p_\kappa}$: the group $\G_m$ acts freely on $(\C^\times)^2$ with the weights $(r_\kappa, p_\kappa)$, preserving $F^{r_\kappa} / G^{p_\kappa}$ and multiplying $P_{e_\kappa}$ by the $m_\kappa$th power of the scalar. So $\chi_c(\Gamma_\kappa) = -d_\kappa m_\kappa$. The fiber of the set above over each $\xi$ has the Euler characteristic $-D_{l l'} d_\kappa m_\kappa$, and the quotient by the free action has the Euler characteristic $-D_{l l'} d_\kappa m_\kappa / e_{l l' \kappa}$ per point of $S$. Summing over the pieces $S \sub E_{\{l, l'\}}$ gives (d).
+
+(e) Apply $\mathrm{Eu}$ to Theorem~\ref{thm:decomp}(b), and use (a), (d), and the definition of $\mathrm{Mon}$.
+\end{proof}
+
+\begin{exam}\label{exam:triple}
+On $\A^2$ let $g = x + y$, $f = xy$ and $P = F^2 + GF + G^5$, so that
+\[
+P(g, f) = (xy)^2 + xy(x + y) + (x + y)^5,
+\]
+an ordinary triple point, with $\mathrm{Mon} = -[C_3]$ by (\ref{eq:acampo}) on the blowup of the origin. The functions $g$ and $f$ have common variables.
+
+The blowup of the origin is a log resolution of $gf$. The exceptional curve $E$ has $(M, N) = (1, 2)$. It meets the strict transforms of $x + y$, $x$ and $y$, whose pairs $(M, N)$ are
+\[
+(1, 0), \quad (0, 1), \quad (0, 1).
+\] So $S(\pi) = \{2\}$ and $\chi_c(E_{\{E\}}) = -1$. The vertices of $P$ are $(5, 0)$, $(1, 1)$, $(0, 2)$, with $q_1 = 4$, $q_2 = 1$, $Q_1 = Q_2 = 1 + Y$ and $m_1 = 5$, $m_2 = 2$; the hypotheses of Proposition~\ref{prop:euler} hold. We have
+\[
+\mathrm{Mon}(g^5) = [C_5], \quad \mathrm{Mon}(f^2) = V_2 \, \mathrm{Mon}(xy) = 0.
+\]
+\begin{itemize}
+  \item The vertex terms give $\mathrm{Eu}(T_0) = 2[C_5]$, $\mathrm{Eu}(T_1) = -[C_3]$ and $\mathrm{Eu}(T_2) = [C_4]$.
+  \item For the first edge the pairs are $E$ with the strict transforms of $x$ and of $y$, with $D = 1$, $\kappa = (1/5, 2/5)$ and $e = 5$, which gives $-2[C_5]$.
+  \item For the second edge the pair is the strict transform of $x + y$ with $E$, with $D = 2$, $\kappa = (1/4, 1/4)$ and $e = 4$, which gives $-[C_4]$.
+\end{itemize}
+The sum is $-[C_3]$, of Euler characteristic $-3 = 1 - \mu$ for the Milnor number $\mu = 4$.
+\end{exam}
+
+\begin{exam}\label{exam:cusps}
+On $\A^2$ let $g = x$, $f = y^2 - x^3$ and $P = F^2 + G^5 F + G^{20}$. The two roots of $P(G, F)$ in $F$ give
+\[
+P(g, f) = (y^2 - x^3 + x^5 + \cdots)(y^2 - x^3 + x^{15} + \cdots),
+\]
+two cusps with intersection number $10$, so the Milnor number is $2 + 2 + 2 \cdot 10 - 1 = 23$.
+
+The minimal resolution of the cusp, by three blowups, is a log resolution of $gf$. Its exceptional curves have the pairs
+\[
+(M, N) = (1, 2), \quad (1, 3), \quad (2, 6);
+\]
+the strict transform of $x = 0$ meets the first, and the strict transform of the cusp meets the third. So $S(\pi) = \{2, 3\}$, and the strata $E_{\{l\}}$ have $\chi_c = 0, 1, -1$. The edges have $q_1 = 15$, $q_2 = 5$, $Q_1 = Q_2 = 1 + Y$, $m_1 = 20$ and $m_2 = 10$. By (\ref{eq:acampo}),
+\[
+\mathrm{Mon}(f) = [C_2] + [C_3] - [C_6], \quad \mathrm{Mon}(g^{20}) = [C_{20}].
+\]
+Proposition~\ref{prop:euler} gives:
+\begin{itemize}
+  \item the vertex terms
+  \[
+  \begin{aligned}
+  \mathrm{Eu}(T_0) &= [C_{20}] - [C_{20}] + [C_{40}] \\
+   &= [C_{40}],
+  \end{aligned}
+  \]
+  $\mathrm{Eu}(T_1) = 0$, and
+  \[
+  \begin{aligned}
+  \mathrm{Eu}(T_2) &= V_2 \mathrm{Mon}(f) \\
+   &= [C_4] + [C_6] - [C_{12}];
+  \end{aligned}
+  \]
+  \item for both edges the pair is the third exceptional curve with the strict transform of the cusp, with $D = 2$; for the first edge $\kappa = (1/40, 3/5)$ and $e = 40$, which gives $-[C_{40}]$; for the second edge $\kappa = (1/20, 1/5)$ and $e = 20$, which gives $-[C_{20}]$.
+\end{itemize}
+The sum is
+\[
+\mathrm{Mon}(P(g, f)) = [C_4] + [C_6] - [C_{12}] - [C_{20}],
+\]
+of Euler characteristic $-22 = 1 - 23$.
+\end{exam}
+
+\section{Examples}\label{sec:examples}
+
+In the first three examples $X = \A^2$ with coordinates $(x, y)$, $o = 0$, $g = x$ and $f = y$, so that $(\mdl X, g, f)$ is the universal pair of Proposition~\ref{prop:finite}. The variables are separate, so the slice functions have no walls and there are no exceptional pairs, at the root \cite[Example~11.1]{TS} and at every node (Remark~\ref{rem:separate}). These examples test the signs and the actions of the terms that \cite{TS} does not contain: the vertex terms off the axes, the Newton substitution, and the classes $D^{A, \mu}_q(c; P'')$. The fourth example has an exceptional pair.
+
+\begin{exam}\label{exam:node}
+Let $P = G^3 + GF + F^3$, so that $h = x^3 + xy + y^3$ is a nondegenerate quadratic singularity and $\Sm{h} = \Sm{xy} = 1 - \Ld$. The vertices are $(3, 0)$, $(1, 1)$, $(0, 3)$, with $q_1 = 2$, $q_2 = 1/2$ and $Q_1 = Q_2 = 1 + Y$.
+\begin{itemize}
+  \item The axis vertices give
+  \[
+  T_0 = \Sm{x^3}([y = 0]) = P_3, \quad T_2 = \Sm{y^3} = P_3.
+  \]
+  \item The slice function of $GF$ is constant: on the slice of slope $s$ the leading term $\rv(x)\rv(y)$ has the primitive exponent $(1, 1)$, and \cite[Corollary~4.3]{TS} gives
+  \[
+  \mdl A^{(1,1)}(s) = [\G_m] = \Ld - 1.
+  \]
+  With one chamber and no wall, Theorem~\ref{thm:decomp}(c) gives $T_1 = -(\Ld - 1)$.
+  \item On $\Sigma_1$ the values are $\vv(x) = 1/3$, $\vv(y) = 2/3$. In Kummer coordinates $\rv(x) = a \, r_3$, $\rv(y) = b \, r_3^2$ the condition is $a^3 + ab = 1$ with $b \neq 0$, and $\zeta \in \mu_3$ acts by $(\zeta a, \zeta^2 b)$. This is the torus in $a$ with the action by multiplication, minus the three points $a^3 = 1$, so $\dot \Psi_1 = (\Ld - 1) - P_3$. Also $\ddot \Psi_1 = D_2(-1) = \Ld - 1$. By symmetry the second edge gives the same terms.
+  \item The roots are simple and there are no exceptional pairs, so $K_1 = K_2 = 0$.
+\end{itemize}
+Theorem~\ref{thm:decomp}(b) gives
+\[
+\begin{aligned}
+\Sm{h} &= 2P_3 - (\Ld - 1) + 2\big( (\Ld - 1) - P_3 - (\Ld - 1) \big) \\
+ &= 1 - \Ld.
+\end{aligned}
+\]
+The vertex term off the axes enters with the sign of a bounded open chamber, and its sign is invisible to Euler characteristics.
+\end{exam}
+
+\begin{exam}\label{exam:double}
+Let $P = (F - G^2)^2 + G^5$, so that $h = (y - x^2)^2 + x^5$, which is $u^2 + x^5$ in the coordinates $(x, u)$, $u = y - x^2$. By \cite[Example~11.1]{TS} for $u^2 + x^5$,
+\[
+\Sm{h} = P_2 + P_5 + \dot \Psi(B_{2,5}) - (\Ld - 1),
+\]
+where $\dot \Psi(B_{2,5})$ is the class of
+\[
+\set{(\alpha, \beta) \in (\C^\times)^2 \given \alpha^2 + \beta^5 = 1}
+\]
+with $\zeta \in \mu_{10}$ acting by $(\zeta^5 \alpha, \zeta^2 \beta)$, and the antidiagonal term is $D_{2/5}(-1) = \Ld - 1$, for the pair $(u, x)$.
+
+At the root, $P = F^2 - 2G^2 F + G^4 + G^5$ has one edge, from $(4, 0)$ to $(0, 2)$, with $q = 2$ and $Q = (Y - 1)^2$; the root $c = 1$ is double. The vertex terms are $T_0 = P_4$ and $T_1 = P_2$. On $\Sigma_1$ the values are $\vv(x) = 1/4$, $\vv(y) = 1/2$, and in Kummer coordinates $\rv(x) = a \, r_4$, $\rv(y) = b \, r_4^2$ the condition is $(b - a^2)^2 = 1$, $b \neq 0$, with $\zeta \in \mu_4$ acting by $(\zeta a, \zeta^2 b)$. Writing $b = a^2 + \epsilon$ with $\epsilon = \pm 1$, this is the set of $(a, \epsilon) \in \C^\times \times \mu_2$ with $a^2 + \epsilon \neq 0$, with the action $(\zeta a, \zeta^2 \epsilon)$. By the relation for linear actions the class of $\C^\times \times \mu_2$ is $(\Ld - 1) P_2$, and the excluded points $\epsilon = -a^2$, $a^4 = 1$, form one free orbit of $\mu_4$. So
+\[
+\dot \Psi_1 = (\Ld - 1) P_2 - P_4.
+\]
+
+The child is formed with $(p, r) = (2, 1)$, so $(a_0, b_0) = (1, 0)$ by Convention~\ref{conv:bezout}, and $k_0 = 0$:
+\[
+G_1 = \frac{y - x^2}{x^2}, \quad F_1 = x, \quad P_1 = G_1^2 F_1^4 + F_1^5.
+\]
+The pair $(A_1, G_1, F_1)$ is identified with $\MM \times (\MM \mi \{0\})$ by $(G_1, F_1)$, so it has no walls and no exceptional pairs. Its polynomial has one edge, from $(2, 4)$ to $(0, 5)$, with $q = 2$ and $Q = 1 + Y$, whose root $-1$ is simple. The terms of the child are:
+\begin{itemize}
+  \item by Theorem~\ref{thm:decomp}(c) with one chamber, since the leading term $\rv(G_1)^2 \rv(F_1)^4$ has the exponent $2 \cdot (1, 2)$,
+  \[
+  \begin{aligned}
+  T^1_0 &= -\mdl A^{(2,4)}(C) \\
+   &= -(\Ld - 1) P_2;
+  \end{aligned}
+  \]
+  \item $T^1_1 = \Sm{F_1^5}([A_1]) = P_5$;
+  \item on $\Sigma^1_1$ the values are $\vv(G_1) = 1/10$, $\vv(F_1) = 1/5$; in Kummer coordinates the condition is $a'^2 b'^4 + b'^5 = 1$, with $\mu_{10}$ acting by $(\zeta a', \zeta^2 b')$, and the substitution $\alpha = a' b'^2$, $\beta = b'$ identifies $\dot \Psi^1_1$ with $\dot \Psi(B_{2,5})$;
+  \item $D^{A_1}_2(-1) = \Ld - 1$, and $K^1_1(-1) = 0$.
+\end{itemize}
+Theorem~\ref{thm:tree}(b) gives
+\[
+\begin{aligned}
+\Sm{h} &= P_4 + P_2 + \big( (\Ld - 1) P_2 - P_4 \big) - (\Ld - 1) P_2 + P_5 + \dot \Psi(B_{2,5}) - (\Ld - 1) \\
+ &= P_2 + P_5 + \dot \Psi(B_{2,5}) - (\Ld - 1),
+\end{aligned}
+\]
+in agreement with the value above. The Euler characteristic is $2 + 5 - 10 = -3 = 1 - \mu$ for the singularity $A_4$.
+\end{exam}
+
+\begin{exam}\label{exam:multiple}
+Let $P = (F - G^2)^2$, so that $h = u^2$ with $u = y - x^2$ a coordinate, and $\Sm{h} = R_2 \Sm{u} = P_2$. Here $P_0 = 1$, $P_{\mathrm{red}} = F - G^2$, $\mu = 2$, and the tree of $P_{\mathrm{red}}$ is the root alone: its edge polynomial $Y - 1$ has the simple root $1$. The vertex and edge terms of $P$ are those of Example~\ref{exam:double}, namely $T_0 = P_4$, $T_1 = P_2$ and $\dot \Psi_1 = (\Ld - 1) P_2 - P_4$, because on $\Sigma_1$ the term $G^5$ of Example~\ref{exam:double} has a value larger than $1$ and does not change the leading terms. The class $D^{\mdl X, 2}_2(1; 1)$ is the volume of the product of
+\[
+\set{(x, y) \given xy \neq 0,\ \rv(y / x^2) = 1,\ 2\vv(x) = 1},
+\]
+of volume $\Ld - 1$, and of the Milnor fiber of $y'^2$ in $\VF^\times$, of volume $P_2$; so it is $(\Ld - 1) P_2$. Theorem~\ref{thm:every} gives
+\[
+\begin{aligned}
+\Sm{h} &= P_4 + P_2 + \big( (\Ld - 1) P_2 - P_4 \big) - (\Ld - 1) P_2 \\
+ &= P_2.
+\end{aligned}
+\]
+\end{exam}
+
+\begin{exam}\label{exam:vanishing}
+Let $X = \A^1$, $o = 0$, $g = x$, $f = x^2$ and $P = F - G^2$, so that $P(g, f) = 0$; this composite vanishes identically although $g$ and $f$ do not. The edge from $(2, 0)$ to $(0, 1)$ has $q = 2$ and $Q = Y - 1$, and $U = f/g^2 = 1$ on $\mdl X \mi \{0\}$. So $\mdl R_0 = \mdl R_1 = \0$, $T_0 = T_1 = 0$ and $\dot \Psi_1 = 0$, while
+\[
+\begin{aligned}
+\ddot \Psi_1 &= \Vol(\set{x \given \vv(x) = 1/2}) \\
+ &= \Ld - 1 \\
+ &= D^{\mdl X}_2(1).
+\end{aligned}
+\]
+The contact class $C_1(1)$ is $0$, since $h = 0$, so $K_1(1) = \Ld - 1 \neq 0$, and Theorem~\ref{thm:decomp}(b) reads $0 = 0 - (\Ld - 1) + (\Ld - 1)$. Accordingly $(2, 1) \in E(\mdl X, g, f)$: the exact fiber $\set{x = a,\ x^2 = b}$ is nonempty only if $b = a^2$, which is not determined by the leading terms of $a$ and $b$. This is the analogue of \cite[Example~11.3]{TS}.
+\end{exam}
+
+\begin{thebibliography}{10}
+
+\bibitem{CNR:curves}
+Pierrette Cassou-Nogu\`es and Michel Raibaut, \emph{Newton transformations and the motivic {M}ilnor fiber of a plane curve}, Singularities, algebraic geometry, commutative algebra, and related topics, Springer, Cham, 2018, pp.~145--189.
+
+\bibitem{CNR:rational}
+Pierrette Cassou-Nogu\`es and Michel Raibaut, \emph{Local motivic invariants of rational functions in two variables}, Bull. Soc. Math. France (2026), arXiv:2407.10210.
+
+\bibitem{DL:arcs}
+Jan Denef and Fran\c{c}ois Loeser, \emph{Geometry on arc spaces of algebraic varieties}, European Congress of Mathematics, Vol. I (Barcelona, 2000), Progr. Math., vol. 201, Birkh\"{a}user, Basel, 2001, pp.~327--348.
+
+\bibitem{FY}
+Goulwen Fichou and Yimu Yin, \emph{Motivic integration and {M}ilnor fiber}, arXiv:1810.03561v2.
+
+\bibitem{FoY}
+Arthur Forey and Yimu Yin, \emph{Bounded integral and motivic {M}ilnor fiber}, manuscript with Lean formalization, \url{https://github.com/daviddhilbert/diamond-integral}, release \texttt{formalization-v1.0}, file \texttt{paper/bounded-integral-motivic-milnor-fiber.tex}.
+
+\bibitem{guibert:curves}
+Gil Guibert, \emph{Espaces d'arcs et invariants d'{A}lexander}, Comment. Math. Helv. \textbf{77} (2002), 783--820.
+
+\bibitem{GLM:IMRN}
+Gil Guibert, Fran\c{c}ois Loeser, and Michel Merle, \emph{Nearby cycles and composition with a non-degenerate polynomial}, Int. Math. Res. Not. (2005), no.~31, 1873--1888.
+
+\bibitem{guibert2006}
+Gil Guibert, Fran\c{c}ois Loeser, and Michel Merle, \emph{Iterated vanishing cycles, convolution, and a motivic analogue of a conjecture of {S}teenbrink}, Duke Math. J. \textbf{132} (2006), no.~3, 409--457.
+
+\bibitem{GLM:MRL}
+Gil Guibert, Fran\c{c}ois Loeser, and Michel Merle, \emph{Composition with a two variable function}, Math. Res. Lett. \textbf{16} (2009), no.~3, 439--448.
+
+\bibitem{hrushovski:kazhdan:integration:vf}
+Ehud Hrushovski and David Kazhdan, \emph{Integration in valued fields}, Algebraic geometry and number theory, Progr. Math., vol. 253, Birkh\"{a}user, Boston, MA, 2006, pp.~261--405.
+
+\bibitem{le:curves}
+Quy Thuong L\^{e}, \emph{Motivic {M}ilnor fibers of plane curve singularities}, Vietnam J. Math. (2017), arXiv:1703.04820.
+
+\bibitem{nemethi:Phg}
+Andr\'{a}s N\'{e}methi, \emph{The {M}ilnor fiber and the zeta function of the singularities of type $f = P(h, g)$}, Compositio Math. \textbf{79} (1991), no.~1, 63--97.
+
+\bibitem{nemethi:steenbrink}
+Andr\'{a}s N\'{e}methi and Joseph Steenbrink, \emph{Spectral pairs, mixed {H}odge modules, and series of plane curve singularities}, New York J. Math. \textbf{1} (1994/95), 149--177.
+
+\bibitem{TS}
+\emph{A local {T}hom-{S}ebastiani formula for all exponents}, manuscript with Lean formalization, \url{https://github.com/daviddhilbert/Thom-Sebastiani-formula}, release \texttt{formalization-v1.0} (commit \texttt{6bff412}), file \texttt{paper/all-exponent.tex}.
+
+\end{thebibliography}
+
+\end{document}

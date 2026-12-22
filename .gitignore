@@ -1,0 +1,7 @@
+# LaTeX and Lean build output
+*.aux
+*.log
+*.out
+*.toc
+.lake/
+.DS_Store

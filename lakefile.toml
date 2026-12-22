@@ -1,0 +1,36 @@
+name = "newton_tree"
+version = "0.1.0"
+description = "Formalization of the Newton tree formula for the motivic Milnor fiber of P(g, f)"
+defaultTargets = ["NewtonTree"]
+
+# Built on the formalization of the all-exponent Thom-Sebastiani formula, pinned to its release
+# formalization-v1.0. All other pins are those of that release.
+
+[[require]]
+name = "all_exponent"
+git = "https://github.com/daviddhilbert/Thom-Sebastiani-formula.git"
+rev = "6bff412041ad51f6696e3e61004b95ba2242c26d"
+
+[[lean_lib]]
+name = "NewtonTree"
+roots = ["NewtonTree"]
+
+[[lean_lib]]
+name = "NewtonTreeSection2"
+srcDir = "section 2"
+roots = ["NewtonTreeSection2"]
+
+[[lean_lib]]
+name = "NewtonTreeSection3"
+srcDir = "section 3"
+roots = ["NewtonTreeSection3"]
+
+[[lean_lib]]
+name = "NewtonTreeSection4"
+srcDir = "section 4"
+roots = ["NewtonTreeSection4"]
+
+[[lean_lib]]
+name = "NewtonTreeSection5"
+srcDir = "section 5"
+roots = ["NewtonTreeSection5"]
