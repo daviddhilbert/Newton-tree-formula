@@ -64,3 +64,10 @@ jobs:
 
       - name: Audit the axioms of every declaration
         run: lake env lean verification/AxiomAudit.lean
+
+      # Lake writes a .setup.json for every module it compiles, often several megabytes, and neither
+      # deletes it nor reads it again. Only these files are removed; the compiled modules stay.
+      - name: Remove leftover setup files
+        if: ${{ always() && runner.environment == 'self-hosted' }}
+        continue-on-error: true
+        run: find . -type f -name '*.setup.json' -path '*/.lake/build/ir/*' -delete
